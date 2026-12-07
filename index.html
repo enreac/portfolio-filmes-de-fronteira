@@ -300,6 +300,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 // e as duas últimas palavras ficam juntas, para não sobrar palavra viúva na linha.
 function titleHTML(t) {
   const NB = '\u00a0';
+  // título com vírgula: quebra depois da vírgula (ex.: "Las Vegas," / "Cuba")
+  if (String(t ?? '').includes(',')) return String(t).trim().split(/,\s*/).map(esc).join(',<br>');
   const w = String(t ?? '').trim().split(/\s+/).filter(Boolean);
   if (w.length === 2 && /^(the|an?|el|la|los|las|o|os|um|uma|le|les|il|der|die|das|\d+)$/i.test(w[0])) w.splice(0, 2, w[0] + NB + w[1]);
   else if (w.length >= 3) { const n = w.length; w.splice(n - 2, 2, w[n - 2] + NB + w[n - 1]); }
@@ -523,6 +525,8 @@ function fitTitles() {
       while ((h.scrollWidth > h.clientWidth || lines() > 2) && s > 28) { s -= 1; h.style.fontSize = s + 'px'; }
       return s;
     };
+    // artigo ou numeral + palavra (2 palavras) e títulos com vírgula ficam sempre como estão
+    if (/,/.test(raw) || /^(the|an?|el|la|los|las|o|os|um|uma|le|les|il|der|die|das|\d+)\s+\S+$/i.test(raw.trim())) { fit(titleHTML(raw)); return; }
     const sJoined = fit(titleHTML(raw));
     const sPlain = fit(esc(raw));
     if (sJoined >= sPlain * 0.85) fit(titleHTML(raw));
