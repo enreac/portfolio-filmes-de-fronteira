@@ -518,8 +518,8 @@ function fitTitles() {
       h.style.fontSize = '';
       const cs = getComputedStyle(h);
       let s = parseFloat(cs.fontSize);
-      const lh = parseFloat(cs.lineHeight) || s * 0.95;
-      const lines = () => Math.round(h.getBoundingClientRect().height / lh);
+      // a altura da linha muda com a fonte: mede a linha atual a cada passo
+      const lines = () => Math.round(h.getBoundingClientRect().height / (parseFloat(getComputedStyle(h).lineHeight) || parseFloat(getComputedStyle(h).fontSize) * 0.95));
       while ((h.scrollWidth > h.clientWidth || lines() > 2) && s > 28) { s -= 1; h.style.fontSize = s + 'px'; }
       return s;
     };
