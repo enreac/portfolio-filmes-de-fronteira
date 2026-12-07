@@ -550,6 +550,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   addEventListener('resize', fitTitles);
   // as fontes carregam depois do primeiro desenho: reajusta quando estiverem prontas
   if (document.fonts) document.fonts.ready.then(fitTitles);
+  addEventListener('load', fitTitles);
+  setTimeout(fitTitles, 500);
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-copy]');
     if (!b) return;
