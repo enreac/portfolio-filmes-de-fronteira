@@ -79,7 +79,7 @@ nav.off{opacity:0;visibility:hidden}
 .kicker{color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
 .kicker2{color:var(--muted);font-size:13px}
 h2{font-size:clamp(40px,6vw,76px);line-height:.95;font-weight:900;text-transform:uppercase;color:var(--accent);margin:12px 0 20px;overflow-wrap:normal;word-break:keep-all;hyphens:none}
-.titles h2{margin:8px 0 14px}
+.titles h2{margin:8px 0 14px;text-wrap:balance}
 .genres{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .genres li{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:3px 14px}
 .info{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:14px;font-weight:400;color:var(--muted)}
@@ -296,6 +296,15 @@ async function loadAll() {
 }
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Título com quebras controladas: artigo ou numeral inicial fica preso à palavra seguinte,
+// e as duas últimas palavras ficam juntas, para não sobrar palavra viúva na linha.
+function titleHTML(t) {
+  const NB = '\u00a0';
+  const w = String(t ?? '').trim().split(/\s+/).filter(Boolean);
+  if (w.length >= 2 && /^(the|an?|el|la|los|las|o|os|um|uma|le|les|il|der|die|das|\d+)$/i.test(w[0])) w.splice(0, 2, w[0] + NB + w[1]);
+  if (w.length >= 3) { const n = w.length; w.splice(n - 2, 2, w[n - 2] + NB + w[n - 1]); }
+  return w.map(esc).join(' ');
+}
 const splitList = s => (s ? String(s).split(',').map(x => x.trim()).filter(Boolean) : []);
 const L = (o, f) => o[`${f}_${lang}`] || o[`${f}_en`] || '';
 const imgSrc = v => (!v ? '' : /^https?:/.test(v) ? v : 'img/' + v);
@@ -423,7 +432,7 @@ function filmHTML(f, entries) {
   <header class="hero">
    <div class="titles">
     ${kicker}
-    <h2 class="short">${esc(title)}</h2>
+    <h2 class="short">${titleHTML(title)}</h2>
     <div class="specs"><ul class="genres" aria-label="${esc(T('Genre'))}">${genres}</ul><ul class="info">${yr}${ctry}${time}</ul></div>
    </div>
    <figure><img src="${esc(imgSrc(f.imagem))}" alt=""></figure>
@@ -500,10 +509,14 @@ function go(i) {
   document.getElementById('jump').value = sl[cur].id;
 }
 function fitTitles() {
+  // regra: título em no máximo 2 linhas; só reduz a fonte se passar disso ou estourar a largura
   document.querySelectorAll('.film h2').forEach(h => {
     h.style.fontSize = '';
-    let s = parseFloat(getComputedStyle(h).fontSize);
-    while (h.scrollWidth > h.clientWidth && s > 16) { s -= 1; h.style.fontSize = s + 'px'; }
+    const cs = getComputedStyle(h);
+    let s = parseFloat(cs.fontSize);
+    const lh = parseFloat(cs.lineHeight) || s * 0.95;
+    const lines = () => Math.round(h.getBoundingClientRect().height / lh);
+    while ((h.scrollWidth > h.clientWidth || lines() > 2) && s > 28) { s -= 1; h.style.fontSize = s + 'px'; }
   });
 }
 
