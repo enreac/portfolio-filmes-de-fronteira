@@ -552,6 +552,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (document.fonts) document.fonts.ready.then(fitTitles);
   addEventListener('load', fitTitles);
   setTimeout(fitTitles, 500);
+  // títulos são medidos com a seção visível: reajusta com uma pausa após rolagem
+  let fitTimer; addEventListener('scroll', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitTitles, 200); }, { passive: true });
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-copy]');
     if (!b) return;
