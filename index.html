@@ -432,7 +432,7 @@ function filmHTML(f, entries) {
   <header class="hero">
    <div class="titles">
     ${kicker}
-    <h2 class="short">${titleHTML(title)}</h2>
+    <h2 class="short" data-title="${esc(title)}">${titleHTML(title)}</h2>
     <div class="specs"><ul class="genres" aria-label="${esc(T('Genre'))}">${genres}</ul><ul class="info">${yr}${ctry}${time}</ul></div>
    </div>
    <figure><img src="${esc(imgSrc(f.imagem))}" alt=""></figure>
@@ -509,14 +509,23 @@ function go(i) {
   document.getElementById('jump').value = sl[cur].id;
 }
 function fitTitles() {
-  // regra: título em no máximo 2 linhas; só reduz a fonte se passar disso ou estourar a largura
+  // regra: título em no máximo 2 linhas, sem palavra viúva.
+  // Tenta a versão com as quebras controladas (titleHTML); se ela reduzir muito a fonte, usa o texto puro.
   document.querySelectorAll('.film h2').forEach(h => {
-    h.style.fontSize = '';
-    const cs = getComputedStyle(h);
-    let s = parseFloat(cs.fontSize);
-    const lh = parseFloat(cs.lineHeight) || s * 0.95;
-    const lines = () => Math.round(h.getBoundingClientRect().height / lh);
-    while ((h.scrollWidth > h.clientWidth || lines() > 2) && s > 28) { s -= 1; h.style.fontSize = s + 'px'; }
+    const raw = h.dataset.title || h.textContent;
+    const fit = html => {
+      h.innerHTML = html;
+      h.style.fontSize = '';
+      const cs = getComputedStyle(h);
+      let s = parseFloat(cs.fontSize);
+      const lh = parseFloat(cs.lineHeight) || s * 0.95;
+      const lines = () => Math.round(h.getBoundingClientRect().height / lh);
+      while ((h.scrollWidth > h.clientWidth || lines() > 2) && s > 28) { s -= 1; h.style.fontSize = s + 'px'; }
+      return s;
+    };
+    const sJoined = fit(titleHTML(raw));
+    const sPlain = fit(esc(raw));
+    if (sJoined >= sPlain * 0.85) fit(titleHTML(raw));
   });
 }
 
