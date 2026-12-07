@@ -273,13 +273,13 @@ function parseCSV(text) {
 }
 
 async function loadSheet(name) {
-  const url = `https://docs.google.com/spreadsheets/d/${CONFIG.sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(name)}`;
-  const r = await fetch(url, { cache: 'no-store' });
-  if (!r.ok) throw new Error('sheet ' + name);
+  // Dados vêm de data/*.csv no próprio repositório (fonte da verdade).
+  const r = await fetch(`data/${name}.csv`, { cache: 'no-store' });
+  if (!r.ok) throw new Error('data ' + name);
   const rows = parseCSV(await r.text());
-  // gviz devolve o cabeçalho como "chave Rótulo"; a chave é a primeira palavra
+  // primeira linha = cabeçalho com as chaves; sem linha de rótulos
   const keys = rows[0].map(k => k.trim().split(' ')[0]);
-  return rows.slice(2)
+  return rows.slice(1)
     .filter(rw => rw.some(c => c.trim() !== ''))
     .map(rw => Object.fromEntries(keys.map((k, i) => [k, (rw[i] || '').trim()])));
 }
