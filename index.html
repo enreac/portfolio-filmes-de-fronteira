@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Portfolio – Short-Films Distribution</title>
+<style>@font-face{font-family:'Liberation Sans';font-style:normal;font-weight:100 500;font-display:swap;src:url(fonts/liberation-0.woff2) format('woff2')}@font-face{font-family:'Liberation Sans';font-style:normal;font-weight:600 900;font-display:swap;src:url(fonts/liberation-1.woff2) format('woff2')}@font-face{font-family:'Liberation Sans';font-style:italic;font-weight:100 500;font-display:swap;src:url(fonts/liberation-2.woff2) format('woff2')}@font-face{font-family:'Liberation Sans';font-style:italic;font-weight:600 900;font-display:swap;src:url(fonts/liberation-3.woff2) format('woff2')}
+:root{color-scheme:dark;--bg:#0b0b0d;--surface:#141418;--line:#2a2a31;--text:#ececee;--muted:#a3a3ad;--brand:#e43b3e;--accent:#e43b3e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px;background:var(--bg)}
+body{background:var(--bg);color:var(--text);font:16px/1.6 "Liberation Sans",Arial,Helvetica,sans-serif}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav{position:fixed;inset:0 0 auto 0;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 clamp(16px,4vw,48px);background:rgba(11,11,13,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+nav .brand{font-weight:800;text-decoration:none;letter-spacing:.04em;text-transform:uppercase;font-size:13px;white-space:nowrap}
+nav .ctrl{display:flex;align-items:center;gap:8px}
+button,select{font:inherit;font-size:13px;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}
+button:hover,select:hover{border-color:var(--muted)}
+select{max-width:46vw}
+.slide{min-height:100vh;display:flex;align-items:center;padding:88px clamp(16px,4vw,48px) 48px;border-bottom:1px solid var(--line)}
+.wrap{width:100%;max-width:1200px;margin:0 auto;min-width:0}
+.cover{position:relative;align-items:center;justify-content:center;padding:0 clamp(16px,4vw,48px);background:#050506}
+.cover .wrap{max-width:min(1200px,max(160vh,860px));display:flex;flex-direction:column;align-self:stretch;justify-content:space-evenly;gap:0}
+.cover .logos{justify-content:center;flex-wrap:nowrap;gap:clamp(16px,2.4vw,28px)}
+.cover .logos img.ff{height:clamp(32px,3.4vw,44px)}
+.cover .logos img.cb{height:clamp(13px,1.4vw,18px)}
+.cover .logos i{display:block;height:28px}
+.catalog .band .pill{display:block;white-space:nowrap;border:2px solid currentColor;border-radius:99px;padding:.4em 1em;letter-spacing:.06em}
+.reach{container-type:inline-size;font-style:normal}
+/* sits a little below the evenly spaced position */
+.cover .reach{position:relative;top:clamp(8px,5vh,56px)}
+.reach .row-c{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+/* category and value share one line; extra values stack below the first, category stays on top */
+.reach .c{display:flex;align-items:flex-start;gap:.8em;min-width:0;text-transform:uppercase;white-space:nowrap;font-size:clamp(9px,1.08cqw,13px);font-weight:700;letter-spacing:.04em;line-height:1.3}
+.reach small{font-size:1em;color:var(--text);padding:calc(.4em + 1px) 0}
+.reach ul{list-style:none;display:flex;flex-direction:column;align-items:flex-end;gap:.6em}
+.reach a{display:block;text-decoration:none;border:1px solid var(--brand);border-radius:99px;padding:.4em 1.1em;color:var(--brand);transition:background-color .2s,color .2s}
+.reach a:hover,.reach a:focus-visible{background:var(--brand);color:#050506}
+@media(max-width:820px){
+ .reach .row-c{flex-direction:column;align-items:stretch}
+ .reach .c{justify-content:space-between;font-size:11px}
+}
+@media(max-width:480px){
+ .reach .c{font-size:min(11px,2.7cqw);letter-spacing:.02em}
+ .reach a{padding:.45em .8em}
+}
+nav{transition:opacity .3s,visibility .3s}
+nav.off{opacity:0;visibility:hidden}
+.logos{display:flex;align-items:center;flex-wrap:wrap;gap:24px 40px}
+.logos img.ff{height:76px;width:auto}
+.logos img.cb{height:30px;width:auto}
+.logos i{width:1px;height:48px;background:#3a3a42}
+.wordmark{display:block;width:100%;height:auto;color:var(--brand)}
+.cover h1{line-height:0}
+.masthead{container-type:inline-size}
+.cover .sub{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 .5em;border-top:2px solid var(--text);margin-top:clamp(20px,3vw,40px);padding-top:clamp(14px,1.6vw,22px);font-size:clamp(11px,4.2cqw,46px);white-space:nowrap;flex-wrap:nowrap;font-weight:800;line-height:1.15;letter-spacing:.24em;text-transform:uppercase}
+.cover .sub span:last-child{margin-right:-.24em}
+.catalog{display:flex;flex-direction:column;align-items:stretch;padding-top:0}
+.catalog .band{height:clamp(110px,17vh,180px);display:flex;flex:none;align-items:center;justify-content:center;margin:0 calc(-1 * clamp(16px,4vw,48px)) 48px;padding:0 clamp(16px,4vw,48px);color:#050506;font-weight:700;font-size:clamp(26px,3.6vw,48px);line-height:1;text-align:center}
+.grid{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}
+.grid a{display:block;height:100%;text-decoration:none;border-bottom:3px solid var(--accent);padding-bottom:10px}
+.grid img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin-bottom:10px;transition:filter .2s}
+.grid a:hover img{filter:brightness(1.2)}
+.wip{display:inline-block;vertical-align:2px;margin-left:8px;font-size:11px;letter-spacing:.08em;line-height:1.6;padding:0 8px;border-radius:99px;border:1px solid var(--accent);color:var(--accent)}
+.year{display:inline-block;vertical-align:baseline;margin-left:2px;line-height:1;font-size:12px;letter-spacing:.08em;color:var(--accent)}
+.grid .head{display:flex;align-items:flex-end;gap:10px}
+.grid .head span{flex:0 1 auto;min-width:0}
+/* single line of genres: whatever does not fit wraps below and is clipped, last genre first */
+.grid small{flex:1 1 0;min-width:0;height:20px;overflow:hidden;display:flex;flex-wrap:wrap;justify-content:flex-end;align-content:flex-start;gap:10px 10px}
+.grid small::before{content:"";width:0;height:20px;margin-right:-10px}
+.grid small i{font-style:normal;white-space:nowrap;font-size:10px;font-weight:400;letter-spacing:.04em;text-transform:uppercase;height:20px;line-height:20px;color:var(--accent)}
+.grid span{display:block;font-size:17px;line-height:1.35;font-weight:800;text-transform:uppercase}
+.film{display:block;padding-top:0}
+.band{height:clamp(97px,calc(16vh + 9px),169px);margin:0 calc(-1 * clamp(16px,4vw,48px)) 48px;background:var(--accent)}
+.grid a[href="#ballena"] img{object-position:bottom}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center;padding-bottom:32px;border-bottom:1px solid var(--line)}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+.kicker2{color:var(--muted);font-size:13px}
+h2{font-size:clamp(40px,6vw,76px);line-height:.95;font-weight:900;text-transform:uppercase;color:var(--accent);margin:12px 0 20px;overflow-wrap:normal;word-break:keep-all;hyphens:none}
+.titles h2{margin:8px 0 14px}
+.genres{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.genres li{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:3px 14px}
+.info{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:14px;font-weight:400;color:var(--muted)}
+.info li{display:flex;align-items:center;gap:7px;min-width:0}
+.info svg{width:17px;height:17px;flex:none;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.info .yr{color:var(--accent);font-weight:700;letter-spacing:.06em}
+.countries .list{display:flex;flex-wrap:wrap;column-gap:7px}
+.countries .list span:not(:last-child)::after{content:"·";color:var(--accent);margin-left:7px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+figure img{width:100%;max-height:62vh;object-fit:contain;border-radius:4px}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;padding:32px 0}
+.lab{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);padding:8px 0 12px}
+.logline{font-size:21px;line-height:1.5;font-weight:600;text-wrap:pretty;padding-bottom:20px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.about{font-size:16px;line-height:1.7;color:#c9c9d0;text-wrap:pretty}
+.watch{margin-top:28px;border:1px solid var(--line);border-radius:6px}
+.watch summary{gap:12px;padding:10px 14px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-radius:6px;transition:background .2s}
+.watch summary:hover{background:var(--surface)}
+.watch .chev{margin-left:auto;margin-right:4px;width:7px;height:7px;border-color:var(--muted)}
+.watch[open] .chev{margin:4px 4px 0 auto}
+.play{width:24px;height:24px;flex:none;border-radius:50%;border:1px solid var(--accent);position:relative}
+.play::after{content:"";position:absolute;left:9px;top:7px;border-left:7px solid var(--accent);border-top:4px solid transparent;border-bottom:4px solid transparent}
+.player{width:100%;aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden}
+.player iframe{display:block;width:100%;height:100%;border:0}
+.screener .fallback{display:grid;place-items:center;position:relative;width:100%;height:100%;text-decoration:none}
+.fallback img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.45)}
+.fallback span{position:relative;background:var(--accent);color:var(--bg);border-radius:99px;padding:10px 20px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.screener{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:10px;padding:12px 14px 14px;border-top:1px solid var(--line);font-size:14px}
+.screener .label,.school,dt{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.screener a{font-weight:700;max-width:100%;overflow-wrap:anywhere}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+.pw button{padding:1px 9px;margin-left:8px;font-size:12px}
+dl>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line);align-items:baseline}
+dd{font-size:15px}
+.ficha{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ficha>*+*{border-top:1px solid var(--line)}
+.ficha dl>div{display:block;border:0;padding:0;min-width:0}
+.ficha dt{font-size:11px}
+.ficha dd{font-size:15px;line-height:1.5;margin-top:3px;overflow-wrap:anywhere}
+.ficha .school{padding:12px 20px;font-size:11px}
+.ficha .people,.ficha .comps,.ficha .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;padding:18px 20px}
+.people dd{font-weight:700}
+.ficha .people dd{font-size:17px}
+.people dd span,.comps dd span{display:block}
+.ficha .wiphead{padding:14px 20px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);background:var(--surface)}
+.ficha .status{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px 24px;padding:18px 20px;background:var(--surface)}
+.ficha .status dt{color:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-top:0}
+.panel+.panel{margin-top:12px}
+summary{display:flex;align-items:center;gap:16px;padding:18px 20px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+.phead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding:18px 20px}
+.ptitle{font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.count{color:var(--accent);font-size:14px;font-weight:700}
+.panel details{border-top:1px solid var(--line)}
+.panel details summary{justify-content:center;font-weight:700;font-size:14px}
+.panel details summary:hover{background:#202027}
+.less,details[open] .more{display:none}
+details[open] .less{display:inline}
+.panel:has(details[open]) .preview{display:none}
+.chev{width:9px;height:9px;flex:none;border-right:2px solid var(--text);border-bottom:2px solid var(--text);transform:rotate(45deg);transition:transform .2s;margin-bottom:4px}
+details[open] .chev{transform:rotate(225deg);margin:4px 0 0}
+.panel ol{list-style:none;border-top:1px solid var(--line);padding:4px 20px 12px;columns:2;column-gap:40px}
+.panel li{break-inside:avoid;padding:12px 0;border-bottom:1px solid var(--line)}
+.panel ol:has(li:only-child){columns:1}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.fname{font-weight:700;font-size:15px;line-height:1.4}
+.country{color:var(--muted);font-size:13px;text-align:right;max-width:40%}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid #50505a;border-radius:99px;padding:1px 9px;color:var(--muted)}
+.tag.premiere{border-color:var(--accent);color:var(--accent)}
+.award{margin-top:8px;font-size:14px;font-weight:700;color:#ffd166}
+.award.mention{color:var(--accent);font-weight:600}
+.totop{display:flex;justify-content:center;padding:8px 0 0}
+.totop a{display:grid;place-items:center;width:56px;height:56px;border-radius:99px;background:var(--brand);border:2px solid var(--brand);color:#050506;transition:background-color .2s,color .2s}
+.totop a:hover,.totop a:focus-visible{background:transparent;color:var(--brand)}
+.totop svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.credit{padding:20px 16px 28px;text-align:center;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+.credit svg{width:11px;height:10px;fill:var(--brand);vertical-align:-1px;margin:0 2px}
+.end{min-height:0;padding-bottom:28px;text-align:center}
+.end .wrap{flex:none;display:flex;flex-direction:column;justify-content:flex-start;gap:56px;padding-bottom:0}
+.end .logos{justify-content:center;margin:0 0 24px}
+.end .band{margin-bottom:56px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media(max-width:820px){
+ .hero,.body{grid-template-columns:minmax(0,1fr);gap:24px}
+ .hero figure{order:-1}
+ .band,.catalog .band{margin-bottom:32px}
+ .end .band{margin-bottom:56px}
+ .band{height:81px}
+ .catalog .band{height:clamp(90px,12vh,110px)}
+ .panel ol{columns:1}
+ .logos img.ff{height:56px}
+ .logos img.cb{height:22px}
+ .logos i{display:none}
+ nav .brand{display:none}
+ .ficha .people,.ficha .comps{grid-template-columns:minmax(0,1fr)}
+}
+/* desktop only: phones (portrait or landscape) keep their own layout */
+@media(min-width:821px) and (min-height:501px){
+ .grid small i{font-size:11px;letter-spacing:.01em}
+ .grid small{column-gap:8px}
+ .grid small::before{margin-right:-8px}
+ /* short titles leave the column half empty: set them larger */
+ .titles h2.short{font-size:clamp(76px,8vw,104px)}
+ /* count sits next to the section title, a rule in the film colour fills the rest */
+ .phead{flex-wrap:nowrap;justify-content:flex-start;column-gap:16px}
+ .phead::after{content:"";order:1;flex:1 1 0;min-width:0;height:2px;background:var(--accent)}
+ .phead .count{order:2;margin-left:0;white-space:nowrap}
+ .end{padding-bottom:36px}
+ .end .band{margin-bottom:84px}
+ .end .logos{margin-bottom:32px}
+ .end .wrap{gap:64px}
+ .end .logos img.ff{height:56px}
+ .end .logos img.cb{height:22px}
+ .end .logos i{height:36px}
+}
+/* language switch inside the catalog band */
+.catalog .band.bi{margin-bottom:48px}
+.catalog .band h2.pill{margin:0;font:inherit;font-weight:700;line-height:1;color:#050506;letter-spacing:.06em}
+.lang{display:flex;gap:8px;justify-content:space-between;align-items:center;width:100%;max-width:1200px;margin:0 auto;padding:clamp(16px,2.6vh,26px) 0}
+.lang button{font:inherit;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1;color:var(--brand);background:transparent;border:1.5px solid var(--brand);border-radius:99px;padding:.6em 1.15em;cursor:pointer;transition:background-color .15s,color .15s}
+.lang button:hover,.lang button:focus-visible,.lang button[aria-pressed=true]{background:var(--brand);color:#050506}
+.cover{border-bottom:0}
+@media(min-width:821px){.lang button{font-size:clamp(9px,min(12.96px,calc((100vw - 2*clamp(16px,4vw,48px))*.0108),calc(max(160vh,860px)*.0108)),13px)}}
+@media(min-width:901px){.lang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;justify-items:center}}
+@media(max-width:820px){.lang button{font-size:9px;letter-spacing:.06em;padding:.6em 1em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Presentation">
+ <a class="brand" href="#cover">Portfolio</a>
+ <div class="ctrl">
+  <select id="jump" aria-label="Go to section"></select>
+  <button type="button" id="prev" aria-label="Previous">←</button>
+  <button type="button" id="next" aria-label="Next">→</button>
+ </div>
+</nav>
+<main>
+<section class="slide cover" id="cover"><div class="wrap">
+ <div class="logos"><img class="ff" src="img/logo-ff.png" alt="Filmes de Fronteira"><i aria-hidden="true"></i><img class="cb" src="img/logo-cb.png" alt="contrabarra:\films"></div>
+ <div class="masthead">
+  <h1><svg class="wordmark" viewBox="52 -752 5959 762" role="img" aria-label="Portfolio"><path fill="currentColor" d="M703 -501Q703 -428 668.0 -375.5Q633 -323 571.5 -294.5Q510 -266 428 -266H291Q279 -266 279 -255V-29Q279 0 246 0H78Q63 0 57.5 -6.0Q52 -12 52 -25V-719Q52 -742 71 -742H402Q484 -742 552.5 -715.5Q621 -689 662.0 -635.5Q703 -582 703 -501ZM471 -504Q471 -528 460.0 -545.5Q449 -563 430.0 -572.5Q411 -582 388 -582H302Q279 -582 279 -561V-448Q279 -426 296 -426H394Q430 -426 450.5 -449.0Q471 -472 471 -504ZM1110.0 10Q1000.0 10 919.0 -36.5Q838.0 -83 794.0 -168.5Q750.0 -254 750.0 -369Q750.0 -485 795.0 -571.0Q840.0 -657 921.0 -704.5Q1002.0 -752 1110.0 -752Q1218.0 -752 1298.5 -704.5Q1379.0 -657 1423.5 -571.0Q1468.0 -485 1468.0 -369Q1468.0 -254 1424.0 -169.0Q1380.0 -84 1299.5 -37.0Q1219.0 10 1110.0 10ZM1110.0 -146Q1175.0 -146 1202.5 -196.0Q1230.0 -246 1230.0 -366Q1230.0 -490 1202.0 -544.0Q1174.0 -598 1110.0 -598Q1045.0 -598 1016.5 -544.0Q988.0 -490 988.0 -366Q988.0 -246 1015.5 -196.0Q1043.0 -146 1110.0 -146ZM2188.0 -32Q2193.0 -19 2187.5 -9.5Q2182.0 0 2170.0 0H1976.0Q1955.0 0 1949.0 -21L1855.0 -279Q1849.0 -295 1824.0 -295H1778.0Q1771.0 -295 1768.5 -290.5Q1766.0 -286 1766.0 -284V-29Q1766.0 0 1733.0 0H1565.0Q1550.0 0 1544.5 -6.0Q1539.0 -12 1539.0 -25V-719Q1539.0 -742 1558.0 -742H1892.0Q2037.0 -742 2117.0 -686.5Q2197.0 -631 2197.0 -530Q2197.0 -483 2180.0 -443.0Q2163.0 -403 2133.5 -374.5Q2104.0 -346 2066.0 -331Q2056.0 -327 2062.0 -312ZM1883.0 -444Q1921.0 -444 1941.5 -464.0Q1962.0 -484 1962.0 -516Q1962.0 -554 1936.5 -574.0Q1911.0 -594 1877.0 -594H1789.0Q1766.0 -594 1766.0 -574V-465Q1766.0 -444 1783.0 -444ZM2242.0 -719Q2242.0 -729 2248.0 -735.5Q2254.0 -742 2267.0 -742H2865.0Q2878.0 -742 2884.0 -735.5Q2890.0 -729 2890.0 -719V-600Q2890.0 -581 2868.0 -581H2691.0Q2679.0 -581 2679.0 -571V-22Q2679.0 0 2660.0 0H2470.0Q2452.0 0 2452.0 -20V-567Q2452.0 -581 2441.0 -581H2265.0Q2242.0 -581 2242.0 -600ZM2958.0 -719Q2958.0 -742 2977.0 -742H3510.0Q3528.0 -742 3528.0 -721V-605Q3528.0 -578 3503.0 -578H3208.0Q3185.0 -578 3185.0 -559V-465Q3185.0 -445 3203.0 -445H3386.0Q3406.0 -445 3406.0 -425V-303Q3406.0 -286 3388.0 -286H3201.0Q3185.0 -286 3185.0 -271V-29Q3185.0 0 3152.0 0H2985.0Q2969.0 0 2963.5 -6.0Q2958.0 -12 2958.0 -25ZM3935.0 10Q3825.0 10 3744.0 -36.5Q3663.0 -83 3619.0 -168.5Q3575.0 -254 3575.0 -369Q3575.0 -485 3620.0 -571.0Q3665.0 -657 3746.0 -704.5Q3827.0 -752 3935.0 -752Q4043.0 -752 4123.5 -704.5Q4204.0 -657 4248.5 -571.0Q4293.0 -485 4293.0 -369Q4293.0 -254 4249.0 -169.0Q4205.0 -84 4124.5 -37.0Q4044.0 10 3935.0 10ZM3935.0 -146Q4000.0 -146 4027.5 -196.0Q4055.0 -246 4055.0 -366Q4055.0 -490 4027.0 -544.0Q3999.0 -598 3935.0 -598Q3870.0 -598 3841.5 -544.0Q3813.0 -490 3813.0 -366Q3813.0 -246 3840.5 -196.0Q3868.0 -146 3935.0 -146ZM4364.0 -719Q4364.0 -742 4383.0 -742H4573.0Q4591.0 -742 4591.0 -721V-178Q4591.0 -164 4603.0 -164H4904.0Q4927.0 -164 4927.0 -145V-22Q4927.0 -13 4921.0 -6.5Q4915.0 0 4902.0 0H4391.0Q4375.0 0 4369.5 -6.0Q4364.0 -12 4364.0 -25ZM5204.0 -742Q5222.0 -742 5222.0 -721V-29Q5222.0 -13 5214.0 -6.5Q5206.0 0 5189.0 0H5022.0Q5006.0 0 5000.5 -6.0Q4995.0 -12 4995.0 -25V-719Q4995.0 -742 5014.0 -742ZM5653.0 10Q5543.0 10 5462.0 -36.5Q5381.0 -83 5337.0 -168.5Q5293.0 -254 5293.0 -369Q5293.0 -485 5338.0 -571.0Q5383.0 -657 5464.0 -704.5Q5545.0 -752 5653.0 -752Q5761.0 -752 5841.5 -704.5Q5922.0 -657 5966.5 -571.0Q6011.0 -485 6011.0 -369Q6011.0 -254 5967.0 -169.0Q5923.0 -84 5842.5 -37.0Q5762.0 10 5653.0 10ZM5653.0 -146Q5718.0 -146 5745.5 -196.0Q5773.0 -246 5773.0 -366Q5773.0 -490 5745.0 -544.0Q5717.0 -598 5653.0 -598Q5588.0 -598 5559.5 -544.0Q5531.0 -490 5531.0 -366Q5531.0 -246 5558.5 -196.0Q5586.0 -146 5653.0 -146Z"/></svg></h1>
+  <p class="sub" data-noi18n><span>Short-Films</span> <span>Distribution</span></p>
+ </div>
+ <address class="reach"><div class="row-c"><div class="c"><small data-t="Distribution">Distribution</small><ul><li><a href="mailto:distribuicao@filmesdefronteira.com">distribuicao@filmesdefronteira.com</a></li></ul></div><div class="c"><small data-t="Contact">Contact</small><ul><li><a href="mailto:felipelovo@filmesdefronteira.com">felipelovo@filmesdefronteira.com</a></li><li><a href="mailto:ricardo@imaginaassim.com">ricardo@imaginaassim.com</a></li></ul></div><div class="c"><small data-t="Phone">Phone</small><ul><li><a href="tel:+5545998432547">+55 45 99843 2547</a></li><li><a href="tel:+5511984347777">+55 11 98434 7777</a></li></ul></div></div></address>
+</div></section>
+<section class="slide catalog" id="films"><div class="lang" role="group" aria-label="Language" data-noi18n><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="pt" aria-pressed="false" lang="pt">Português</button><button type="button" data-lang="es" aria-pressed="false" lang="es">Español</button></div><div class="band bi"><h2 class="pill" data-t="Our Catalog">Our Catalog</h2></div><div class="wrap"><ul class="grid" id="catalog-grid"></ul></div></section>
+<div id="film-sections"></div>
+<section class="slide catalog end" id="contact"><h2 class="band"><span class="pill" data-t="Contact">Contact</span></h2><div class="wrap"><div class="logos"><img class="ff" src="img/contact-0.png" alt="Filmes de Fronteira"><i aria-hidden="true"></i><img class="cb" src="img/contact-1.png" alt="contrabarra:\films"></div><address class="reach"><div class="row-c"><div class="c"><small data-t="Distribution">Distribution</small><ul><li><a href="mailto:distribuicao@filmesdefronteira.com">distribuicao@filmesdefronteira.com</a></li></ul></div><div class="c"><small data-t="Contact">Contact</small><ul><li><a href="mailto:felipelovo@filmesdefronteira.com">felipelovo@filmesdefronteira.com</a></li><li><a href="mailto:ricardo@imaginaassim.com">ricardo@imaginaassim.com</a></li></ul></div><div class="c"><small data-t="Phone">Phone</small><ul><li><a href="tel:+5545998432547">+55 45 99843 2547</a></li><li><a href="tel:+5511984347777">+55 11 98434 7777</a></li></ul></div></div></address><div class="totop"><a href="#top" aria-label="Back to top" data-ta="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg></a></div></div></section>
+</main>
+<script>
+(() => {
+const CONFIG = { sheetId: '1uWTQ8YF4bOiVCAZ5MPi6GzhjYwh2859wWaoMN3pM6-w' };
+const FALLBACK = {"filmes": [{"id": "ballena", "ordem": 10, "visivel": "TRUE", "ano": "2026", "duracao": "6'", "imagem": "ballena.jpg", "video_id": "1238514968", "video_url": "https://vimeo.com/filmesdefronteira/ballena-2026", "video_senha": "ballena2026", "diretor": "Ricardo Monteiro", "roteiro": "Ricardo Monteiro", "produtoras": "contrabarra:\\films, EICTV – Cuba, Filmes de Fronteira", "distribuidora": "contrabarra:\\films, Filmes de Fronteira", "som": "Stereo + 5.1", "idioma": "No Spoken Language", "legendas": "", "orcamento": "USD 1.000,00", "titulo_en": "Ballena", "titulo_pt": "Ballena", "titulo_es": "Ballena", "logline_en": "A phantasmagoric photo montage of the end of times: nature confronting the ruins of humanity in the inevitability of a static future.", "logline_pt": "Uma montagem fotográfica fantasmagórica do fim dos tempos: a natureza diante das ruínas da humanidade, na inevitabilidade de um futuro estático.", "logline_es": "Un montaje fotográfico fantasmagórico del fin de los tiempos: la naturaleza frente a las ruinas de la humanidad, en la inevitabilidad de un futuro estático.", "sobre_en": "Produced as the final project of the Interzona Master's Program in Filmmaking at EICTV – Cuba, the film reflects the director's research into post-cinematographic practices, engaging with the work of contemporary Cuban filmmakers.", "sobre_pt": "Produzido como projeto final do Mestrado em Realização Cinematográfica da Interzona na EICTV – Cuba, o filme reflete a pesquisa do diretor sobre práticas pós-cinematográficas, em diálogo com o trabalho de cineastas cubanos contemporâneos.", "sobre_es": "Producida como proyecto final de la Maestría en Realización Cinematográfica de Interzona en la EICTV – Cuba, la película refleja la investigación del director sobre prácticas poscinematográficas, en diálogo con el trabajo de cineastas cubanos contemporáneos.", "escola_en": "Film School Project: EICTV Master’s Program in Filmmaking", "escola_pt": "Projeto de escola de cinema: Mestrado em Realização Cinematográfica da EICTV", "escola_es": "Proyecto de escuela de cine: Maestría en Realización Cinematográfica de la EICTV", "status_en": "", "status_pt": "", "status_es": "", "etapa_en": "", "etapa_pt": "", "etapa_es": "", "previsao_en": "", "previsao_pt": "", "previsao_es": "", "wip": "NAO", "generos": "Experimental, Anthropocene", "paises": "Brazil, Cuba"}, {"id": "las-vegas-cuba", "ordem": 20, "visivel": "TRUE", "ano": "2026", "duracao": "11'", "imagem": "las-vegas-cuba.jpg", "video_id": "1238062073", "video_url": "https://vimeo.com/filmesdefronteira/lasvegas-2026", "video_senha": "lasvegas2026", "diretor": "Felipe Lovo", "roteiro": "Felipe Lovo", "produtoras": "EICTV – Cuba, Filmes de Fronteira, contrabarra:\\films", "distribuidora": "Filmes de Fronteira", "som": "Stereo + 5.1", "idioma": "Spanish", "legendas": "Portuguese, English", "orcamento": "USD 3.500,00", "titulo_en": "Las Vegas, Cuba", "titulo_pt": "Las Vegas, Cuba", "titulo_es": "Las Vegas, Cuba", "logline_en": "In the future, a traveler android arrives in a deserted Havana in search of Las Vegas, a mythical cabaret founded by a guerrilla fighter.", "logline_pt": "No futuro, um androide viajante chega a uma Havana deserta em busca de Las Vegas, um cabaré mítico fundado por um guerrilheiro.", "logline_es": "En el futuro, un androide viajero llega a una La Habana desierta en busca de Las Vegas, un mítico cabaret fundado por un guerrillero.", "sobre_en": "The work engages in dialogue with documentary, video art, and video dance. Produced as part of the Interzona Master's Program in Filmmaking at EICTV – Cuba, the film was selected by the Paraná Fund – Brazil for research and exchange.", "sobre_pt": "A obra dialoga com o documentário, a videoarte e a videodança. Produzido no âmbito do Mestrado em Realização Cinematográfica da Interzona na EICTV – Cuba, o filme foi selecionado pelo Fundo Paraná – Brasil para pesquisa e intercâmbio.", "sobre_es": "La obra dialoga con el documental, el videoarte y la videodanza. Producida en el marco de la Maestría en Realización Cinematográfica de Interzona en la EICTV – Cuba, la película fue seleccionada por el Fondo Paraná – Brasil para investigación e intercambio.", "escola_en": "Film School Project: EICTV Master’s Program in Filmmaking", "escola_pt": "Projeto de escola de cinema: Mestrado em Realização Cinematográfica da EICTV", "escola_es": "Proyecto de escuela de cine: Maestría en Realización Cinematográfica de la EICTV", "status_en": "", "status_pt": "", "status_es": "", "etapa_en": "", "etapa_pt": "", "etapa_es": "", "previsao_en": "", "previsao_pt": "", "previsao_es": "", "wip": "NAO", "generos": "Documentary, Experimental, LGBTQIAPN+", "paises": "Brazil, Cuba"}, {"id": "4-minutes", "ordem": 30, "visivel": "TRUE", "ano": "2026", "duracao": "15'", "imagem": "4-minutes.jpg", "video_id": "1238053997", "video_url": "https://vimeo.com/filmesdefronteira/4minutos-2026", "video_senha": "4minutos2026", "diretor": "Danilo Cancio", "roteiro": "Danilo Cancio", "produtoras": "Cambarô Filmes, Filmes de Fronteira", "distribuidora": "Filmes de Fronteira", "som": "Stereo + 5.1", "idioma": "French", "legendas": "Portuguese, Spanish, English", "orcamento": "USD 3.000,00", "titulo_en": "4 Minutes", "titulo_pt": "4 Minutes", "titulo_es": "4 Minutes", "logline_en": "In a world where the sky is permanently pink and the difference between day and night no longer exists, Victoire, a once-promising athlete, goes about her daily routine—until everything changes when the end of the world is announced.", "logline_pt": "Em um mundo onde o céu é permanentemente rosa e a diferença entre dia e noite deixou de existir, Victoire, uma atleta que um dia foi promissora, segue sua rotina diária — até que tudo muda quando o fim do mundo é anunciado.", "logline_es": "En un mundo donde el cielo es permanentemente rosa y ya no existe diferencia entre el día y la noche, Victoire, una atleta que alguna vez fue prometedora, sigue con su rutina diaria — hasta que todo cambia cuando se anuncia el fin del mundo.", "sobre_en": "Marking the debut of student director Danilo Cancio, the film received an award at Nascente Lab – the editing laboratory of the 6th edition of the 3 Margens – Latin American Film Festival.", "sobre_pt": "Marcando a estreia do estudante e diretor Danilo Cancio, o filme recebeu um prêmio no Nascente Lab – o laboratório de montagem da 6ª edição do 3 Margens – Festival Latino-Americano de Cinema.", "sobre_es": "Marcando el debut del estudiante y director Danilo Cancio, la película recibió un premio en el Nascente Lab – el laboratorio de montaje de la 6.ª edición del 3 Margens – Festival Latinoamericano de Cine.", "escola_en": "Film School Project: UNILA Film Graduation", "escola_pt": "Projeto de escola de cinema: Graduação em Cinema da UNILA", "escola_es": "Proyecto de escuela de cine: Graduación en Cine de la UNILA", "status_en": "", "status_pt": "", "status_es": "", "etapa_en": "", "etapa_pt": "", "etapa_es": "", "previsao_en": "", "previsao_pt": "", "previsao_es": "", "wip": "NAO", "generos": "Fiction, Dystopia", "paises": "Brazil, Cuba, Congo, Venezuela, Bolívia, Paraguay"}, {"id": "jena", "ordem": 40, "visivel": "TRUE", "ano": "2026", "duracao": "12'", "imagem": "jena.jpg", "video_id": "1238850783", "video_url": "https://vimeo.com/filmesdefronteira/jena-2026", "video_senha": "jena2026", "diretor": "Mónica Loza", "roteiro": "Mónica Loza", "produtoras": "contrabarra:\\films, EICTV – Cuba, Mónica Loza", "distribuidora": "contrabarra:\\films, Filmes de Fronteira", "som": "Stereo", "idioma": "Spanish", "legendas": "English, Portuguese, French", "orcamento": "USD 2.000,00", "titulo_en": "Jeña", "titulo_pt": "Jeña", "titulo_es": "Jeña", "logline_en": "The care received by Jeña, an elderly Cuban woman, shapes the family dynamic during a time of crisis on the island.", "logline_pt": "Os cuidados recebidos por Jeña, uma idosa cubana, moldam a dinâmica familiar em um momento de crise na ilha.", "logline_es": "Los cuidados que recibe Jeña, una anciana cubana, moldean la dinámica familiar en un momento de crisis en la isla.", "sobre_en": "The debut film of Mexican photographer Mónica Loza is the result of an ethnographic process in which the director spent a week living with Jeña and her family in Cuba.", "sobre_pt": "O filme de estreia da fotógrafa mexicana Mónica Loza é resultado de um processo etnográfico no qual a diretora passou uma semana vivendo com Jeña e sua família em Cuba.", "sobre_es": "El primer filme de la fotógrafa mexicana Mónica Loza es el resultado de un proceso etnográfico en el que la directora pasó una semana viviendo con Jeña y su familia en Cuba.", "escola_en": "", "escola_pt": "", "escola_es": "", "status_en": "", "status_pt": "", "status_es": "", "etapa_en": "", "etapa_pt": "", "etapa_es": "", "previsao_en": "", "previsao_pt": "", "previsao_es": "", "wip": "NAO", "generos": "Documentary, Ethnographic", "paises": "Mexico, Brazil, Cuba"}, {"id": "zayon", "ordem": 50, "visivel": "TRUE", "ano": "2025", "duracao": "11'", "imagem": "zayon.jpg", "video_id": "1140014063", "video_url": "https://vimeo.com/3margens/zayon2025", "video_senha": "zayon2025", "diretor": "Felipe Lovo", "roteiro": "Felipe Lovo", "produtoras": "", "distribuidora": "Filmes de Fronteira", "som": "Stereo + 5.1", "idioma": "Portuguese", "legendas": "Spanish, English, French", "orcamento": "USD 3.000,00", "titulo_en": "Zayon", "titulo_pt": "Zayon", "titulo_es": "Zayon", "logline_en": "Living in a small town in São Paulo, Zayon and his grandmother perform their stories.", "logline_pt": "Vivendo em uma pequena cidade de São Paulo, Zayon e sua avó encenam suas histórias.", "logline_es": "Viviendo en un pequeño pueblo de São Paulo, Zayon y su abuela representan sus historias.", "sobre_en": "The first fiction film by director and screenwriter Felipe Lovo (Terreiros, 2018) blends elements of fiction and documentary. Filming during the pandemic, he works with non-professional actors who reenact their own stories in search of closure.", "sobre_pt": "O primeiro filme de ficção do diretor e roteirista Felipe Lovo (Terreiros, 2018) mistura elementos de ficção e documentário. Filmando durante a pandemia, ele trabalha com atores não profissionais que reencenam suas próprias histórias em busca de um desfecho.", "sobre_es": "El primer filme de ficción del director y guionista Felipe Lovo (Terreiros, 2018) mezcla elementos de ficción y documental. Filmando durante la pandemia, trabaja con actores no profesionales que recrean sus propias historias en busca de un cierre.", "escola_en": "", "escola_pt": "", "escola_es": "", "status_en": "", "status_pt": "", "status_es": "", "etapa_en": "", "etapa_pt": "", "etapa_es": "", "previsao_en": "", "previsao_pt": "", "previsao_es": "", "wip": "NAO", "generos": "Fiction, Drama", "paises": "Brazil, Paraguay"}, {"id": "the-bubble", "ordem": 60, "visivel": "TRUE", "ano": "2025", "duracao": "15'", "imagem": "the-bubble.jpg", "video_id": "1099644088", "video_url": "https://vimeo.com/3margens/abolha", "video_senha": "abolha2025", "diretor": "Caio Baú", "roteiro": "Caio Baú", "produtoras": "Gesto de Cinema, Filmes de Fronteira", "distribuidora": "", "som": "Stereo", "idioma": "Portuguese", "legendas": "Spanish, English, French", "orcamento": "USD 1.000,00", "titulo_en": "The Bubble", "titulo_pt": "The Bubble", "titulo_es": "The Bubble", "logline_en": "Amateur soccer players share their memories and experiences, creating a rare and unprecedented image of the LGBTQIA+ sports universe in Brazil.", "logline_pt": "Jogadores amadores de futebol compartilham suas memórias e experiências, criando uma imagem rara e inédita do universo esportivo LGBTQIA+ no Brasil.", "logline_es": "Jugadores aficionados de fútbol comparten sus recuerdos y experiencias, creando una imagen rara e inédita del universo deportivo LGBTQIA+ en Brasil.", "sobre_en": "Directed by Caio Baú (Luiza, 2017), this short film is part of his ongoing research on LGBTQIA+ presence in sports — a journey that began with “Agachem, Segurem, Formem, Arrasem” (2020) and continues in his upcoming project, “Bambi”.", "sobre_pt": "Dirigido por Caio Baú (Luiza, 2017), este curta faz parte de sua pesquisa contínua sobre a presença LGBTQIA+ no esporte — uma trajetória que começou com “Agachem, Segurem, Formem, Arrasem” (2020) e continua em seu próximo projeto, “Bambi”.", "sobre_es": "Dirigido por Caio Baú (Luiza, 2017), este cortometraje forma parte de su investigación continua sobre la presencia LGBTQIA+ en el deporte — un recorrido que comenzó con “Agachem, Segurem, Formem, Arrasem” (2020) y continúa en su próximo proyecto, “Bambi”.", "escola_en": "", "escola_pt": "", "escola_es": "", "status_en": "", "status_pt": "", "status_es": "", "etapa_en": "", "etapa_pt": "", "etapa_es": "", "previsao_en": "", "previsao_pt": "", "previsao_es": "", "wip": "NAO", "generos": "Documentary, LGBTQIAPN+, Sports", "paises": "Brazil"}, {"id": "bachicha", "ordem": 70, "visivel": "TRUE", "ano": "", "duracao": "12'", "imagem": "bachicha.jpg", "video_id": "1245146027", "video_url": "https://vimeo.com/filmesdefronteira/bachicha-wip", "video_senha": "bachicha2026", "diretor": "Fabián Sandoval, Lorenzo Dugnani, Ricardo Monteiro", "roteiro": "", "produtoras": "contrabarra:\\films, Cinemarea", "distribuidora": "Filmes de Fronteira, contrabarra:\\films", "som": "Stereo", "idioma": "Spanish", "legendas": "Spanish, English, Portuguese", "orcamento": "USD 4.000,00", "titulo_en": "Bachicha", "titulo_pt": "Bachicha", "titulo_es": "Bachicha", "logline_en": "Decades later, at the age of 90, painter Ricardo Rodríguez comes face to face once again with the canvases he painted during his years as a political prisoner under Uruguay's military dictatorship.", "logline_pt": "Décadas depois, aos 90 anos, o pintor Ricardo Rodríguez volta a se encontrar com as telas que pintou durante seus anos como preso político sob a ditadura militar do Uruguai.", "logline_es": "Décadas después, a los 90 años, el pintor Ricardo Rodríguez se reencuentra con los lienzos que pintó durante sus años como preso político bajo la dictadura militar de Uruguay.", "sobre_en": "Produced at Cinemarea, a traveling film residency in Uruguay, this is a collective work bringing together directors from Ecuador, Brazil, and Italy with the artist from the small town of Carmelo.", "sobre_pt": "Produzido na Cinemarea, uma residência de cinema itinerante no Uruguai, este é um trabalho coletivo que reúne diretores do Equador, do Brasil e da Itália com o artista da pequena cidade de Carmelo.", "sobre_es": "Producido en Cinemarea, una residencia de cine itinerante en Uruguay, este es un trabajo colectivo que reúne a directores de Ecuador, Brasil e Italia con el artista del pequeño pueblo de Carmelo.", "escola_en": "", "escola_pt": "", "escola_es": "", "status_en": "Post-production", "status_pt": "Pós-produção", "status_es": "Postproducción", "etapa_en": "Editing (Final Cut)", "etapa_pt": "Montagem (Final Cut)", "etapa_es": "Montaje (Final Cut)", "previsao_en": "December 2026", "previsao_pt": "Dezembro de 2026", "previsao_es": "Diciembre de 2026", "wip": "SIM", "generos": "Documentary, Dictatorship", "paises": "Uruguay, Brazil, Ecuador, Italy"}, {"id": "felina", "ordem": 80, "visivel": "TRUE", "ano": "", "duracao": "15'", "imagem": "felina.jpg", "video_id": "1245208813", "video_url": "https://vimeo.com/filmesdefronteira/felina-wip", "video_senha": "felina2026", "diretor": "Felipe Lovo", "roteiro": "Willian Fragata, Felipe Lovo", "produtoras": "", "distribuidora": "Filmes de Fronteira", "som": "Stereo + 5.1", "idioma": "Portuguese", "legendas": "Spanish, English", "orcamento": "USD 10.000,00", "titulo_en": "Felina", "titulo_pt": "Felina", "titulo_es": "Felina", "logline_en": "Manu, 11, lives with her mother on a remote farm, where the appearance of a supposed jaguar coincides with a series of strange events.", "logline_pt": "Manu, de 11 anos, vive com a mãe em uma fazenda isolada, onde a aparição de uma suposta onça coincide com uma série de acontecimentos estranhos.", "logline_es": "Manu, de 11 años, vive con su madre en una finca remota, donde la aparición de un supuesto jaguar coincide con una serie de sucesos extraños.", "sobre_en": "Returning to his work with non-professional actors, the director Felipe Lovo incorporates elements of the fantastic in this short film to address child abuse, set against the backdrop of rural Brazil.", "sobre_pt": "Retomando seu trabalho com atores não profissionais, o diretor Felipe Lovo incorpora elementos do fantástico neste curta para abordar o abuso infantil, tendo como pano de fundo o Brasil rural.", "sobre_es": "Retomando su trabajo con actores no profesionales, el director Felipe Lovo incorpora elementos de lo fantástico en este cortometraje para abordar el abuso infantil, con el telón de fondo del Brasil rural.", "escola_en": "", "escola_pt": "", "escola_es": "", "status_en": "Post-production", "status_pt": "Pós-produção", "status_es": "Postproducción", "etapa_en": "Final sound mix, color grading, VFX", "etapa_pt": "Mixagem final de som, correção de cor, VFX", "etapa_es": "Mezcla final de sonido, corrección de color, VFX", "previsao_en": "", "previsao_pt": "", "previsao_es": "", "wip": "SIM", "generos": "Fiction, Thriller, Fantastic", "paises": "Brazil, Paraguay"}, {"id": "meat-house", "ordem": 90, "visivel": "TRUE", "ano": "", "duracao": "8'", "imagem": "meat-house.jpg", "video_id": "987804157", "video_url": "https://vimeo.com/3margens/casadascarnes", "video_senha": "casa2025", "diretor": "Felipe Lovo", "roteiro": "Felipe Lovo", "produtoras": "EICTV – Cuba, Filmes de Fronteira", "distribuidora": "Filmes de Fronteira", "som": "Stereo", "idioma": "Portuguese", "legendas": "Portuguese, English", "orcamento": "USD 8.000,00", "titulo_en": "Meat House", "titulo_pt": "Meat House", "titulo_es": "Meat House", "logline_en": "Through old childhood photos, Felipe revisits his father's former butcher shop to confront memories from the past and his relationship with sexuality.", "logline_pt": "Por meio de antigas fotos de infância, Felipe revisita o antigo açougue do pai para confrontar memórias do passado e sua relação com a sexualidade.", "logline_es": "A través de viejas fotos de infancia, Felipe revisita la antigua carnicería de su padre para confrontar recuerdos del pasado y su relación con la sexualidad.", "sobre_en": "Selected for the Project Lab at the Museum of Image and Sound of São Paulo in 2020, and in 2021 for the Archival Footage Lab – SESI Paraná, the short film underwent two years of mentorships, during which the director developed an essayistic and autobiographical approach.", "sobre_pt": "Selecionado para o Laboratório de Projetos do Museu da Imagem e do Som de São Paulo em 2020, e em 2021 para o Laboratório de Imagens de Arquivo – SESI Paraná, o curta passou por dois anos de mentorias, nas quais o diretor desenvolveu uma abordagem ensaística e autobiográfica.", "sobre_es": "Seleccionado para el Laboratorio de Proyectos del Museo de la Imagen y el Sonido de São Paulo en 2020, y en 2021 para el Laboratorio de Imágenes de Archivo – SESI Paraná, el cortometraje pasó por dos años de mentorías, en las que el director desarrolló un enfoque ensayístico y autobiográfico.", "escola_en": "", "escola_pt": "", "escola_es": "", "status_en": "Post-production", "status_pt": "Pós-produção", "status_es": "Postproducción", "etapa_en": "Editing (Final Cut)", "etapa_pt": "Montagem (Final Cut)", "etapa_es": "Montaje (Final Cut)", "previsao_en": "July 2027", "previsao_pt": "Julho de 2027", "previsao_es": "Julio de 2027", "wip": "SIM", "generos": "Documentary, Autobiography", "paises": "Brazil"}, {"id": "sertao-desconhecido", "ordem": 100, "visivel": "TRUE", "ano": "", "duracao": "20'", "imagem": "sertao-desconhecido.jpg", "video_id": "1111326285", "video_url": "https://vimeo.com/3margens/sertaodesconhecido", "video_senha": "sertao2025", "diretor": "Juliano Castro", "roteiro": "Juliano Castro", "produtoras": "Filmes de Fronteira", "distribuidora": "Filmes de Fronteira", "som": "Stereo", "idioma": "Portuguese, Tupi Guarani", "legendas": "Spanish, English, Portuguese", "orcamento": "USD 4.000,00", "titulo_en": "Sertão Desconhecido", "titulo_pt": "Sertão Desconhecido", "titulo_es": "Sertão Desconhecido", "logline_en": "Using archive material and present-day footage, we look at the history of the territorial construction of Mojimirim, built under the aegis of colonialism.", "logline_pt": "Com material de arquivo e imagens do presente, olhamos para a história da construção territorial de Mojimirim, erguida sob a égide do colonialismo.", "logline_es": "Con material de archivo e imágenes del presente, miramos la historia de la construcción territorial de Mojimirim, levantada bajo la égida del colonialismo.", "sobre_en": "Selected for Berlinale Talents 2025 with this project, award-winning editor Juliano Castro — recipient of Best Editing at the Mar del Plata and Malaga film festivals — makes his short film directorial debut. The film was developed in collaboration with the Indigenous community of Brazil’s Baixada Mogiana region.", "sobre_pt": "Selecionado para o Berlinale Talents 2025 com este projeto, o premiado montador Juliano Castro — vencedor de Melhor Montagem nos festivais de Mar del Plata e Málaga — estreia na direção de curtas. O filme foi desenvolvido em colaboração com a comunidade indígena da região da Baixada Mogiana, no Brasil.", "sobre_es": "Seleccionado para Berlinale Talents 2025 con este proyecto, el premiado montajista Juliano Castro — ganador de Mejor Montaje en los festivales de Mar del Plata y Málaga — debuta en la dirección de cortometrajes. La película fue desarrollada en colaboración con la comunidad indígena de la región de la Baixada Mogiana, en Brasil.", "escola_en": "", "escola_pt": "", "escola_es": "", "status_en": "Post-production", "status_pt": "Pós-produção", "status_es": "Postproducción", "etapa_en": "Editing (Final Cut)", "etapa_pt": "Montagem (Final Cut)", "etapa_es": "Montaje (Final Cut)", "previsao_en": "", "previsao_pt": "", "previsao_es": "", "wip": "SIM", "generos": "Documentary, Indigenous", "paises": "Brazil, Spain"}, {"id": "an-illegal-camera", "ordem": 110, "visivel": "TRUE", "ano": "", "duracao": "21'", "imagem": "an-illegal-camera.jpg", "video_id": "1039237930", "video_url": "https://vimeo.com/3margens/umacamerailegal", "video_senha": "umacamera2024", "diretor": "Felipe Lovo", "roteiro": "Felipe Lovo", "produtoras": "Filmes de Fronteira, Suria", "distribuidora": "Filmes de Fronteira", "som": "Stereo", "idioma": "Portuguese, Spanish, Guarani", "legendas": "Portuguese, Spanish, English", "orcamento": "USD 10.000,00", "titulo_en": "An Illegal Camera", "titulo_pt": "An Illegal Camera", "titulo_es": "An Illegal Camera", "logline_en": "Flávia is a street trader who carries goods from Paraguay to São Paulo. Through an illegal camera, we follow the daily life of a smuggler on the border between Foz do Iguaçu and Ciudad del Este.", "logline_pt": "Flávia é uma camelô que leva mercadorias do Paraguai para São Paulo. Por meio de uma câmera ilegal, acompanhamos o cotidiano de uma muambeira na fronteira entre Foz do Iguaçu e Ciudad del Este.", "logline_es": "Flávia es una vendedora ambulante que lleva mercancías de Paraguay a São Paulo. A través de una cámara ilegal, seguimos la vida cotidiana de una contrabandista en la frontera entre Foz do Iguaçu y Ciudad del Este.", "sobre_en": "The documentary is part of the “Muamba” trilogy, along with the feature films “3 Illegal Cameras” (in post-production) and “Vila Pérola” (in pre-production). Together, they document the border shared by Paraguay, Brazil, and Argentina, and the daily lives of the people who work there.", "sobre_pt": "O documentário faz parte da trilogia “Muamba”, junto com os longas-metragens “3 Illegal Cameras” (em pós-produção) e “Vila Pérola” (em pré-produção). Juntos, eles documentam a fronteira compartilhada por Paraguai, Brasil e Argentina e o cotidiano das pessoas que trabalham ali.", "sobre_es": "El documental forma parte de la trilogía “Muamba”, junto con los largometrajes “3 Illegal Cameras” (en posproducción) y “Vila Pérola” (en preproducción). Juntos, documentan la frontera compartida por Paraguay, Brasil y Argentina y la vida cotidiana de las personas que trabajan allí.", "escola_en": "", "escola_pt": "", "escola_es": "", "status_en": "Post-production", "status_pt": "Pós-produção", "status_es": "Postproducción", "etapa_en": "Final sound mix, color correction, titles", "etapa_pt": "Mixagem final de som, correção de cor, letreiros", "etapa_es": "Mezcla final de sonido, corrección de color, títulos", "previsao_en": "", "previsao_pt": "", "previsao_es": "", "wip": "SIM", "generos": "Documentary", "paises": "Brazil, Paraguay"}], "festivais": [{"ordem": 10, "filme_id": "ballena", "festival": "29ª Mostra de Cinema de Tiradentes", "pais": "Brazil", "destaque": "SIM", "tags": "National Premiere", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 20, "filme_id": "ballena", "festival": "37º Kinoforum – São Paulo International Short Film Festival", "pais": "Brazil", "destaque": "SIM", "tags": "Mostra Limite section", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 30, "filme_id": "ballena", "festival": "15º Festival PLAY – Videoarte y Cine Experimental", "pais": "Argentina", "destaque": "SIM", "tags": "International Premiere", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 40, "filme_id": "ballena", "festival": "21º Festival de Cine Inusual de Buenos Aires", "pais": "Argentina", "destaque": "NAO", "tags": "", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 50, "filme_id": "ballena", "festival": "11º Festival Curta Campos do Jordão", "pais": "Brazil", "destaque": "NAO", "tags": "In Competition", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 60, "filme_id": "ballena", "festival": "20º Festival Internacional de Cine de Villa de Leyva", "pais": "Colombia", "destaque": "NAO", "tags": "", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 70, "filme_id": "ballena", "festival": "1º FICU – Festival Internacional de Cine Universitario", "pais": "Argentina", "destaque": "NAO", "tags": "Filmes de Fronteira Showcase", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 80, "filme_id": "ballena", "festival": "47º Festival Internacional del Nuevo Cine Latinoamericano, Havana", "pais": "Cuba", "destaque": "SIM", "tags": "In Competition, Otros Territorios", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 90, "filme_id": "ballena", "festival": "Butakas Cineclub", "pais": "Argentina", "destaque": "NAO", "tags": "Cineclub", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 10, "filme_id": "las-vegas-cuba", "festival": "15º Olhar de Cinema – Curitiba International Film Festival", "pais": "Brazil", "destaque": "SIM", "tags": "National Premiere", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 20, "filme_id": "las-vegas-cuba", "festival": "Formas Desobedientes – Cortometrajes Latinoamericanos Cuir", "pais": "Paraguay", "destaque": "SIM", "tags": "International Premiere, Cineclub", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 30, "filme_id": "las-vegas-cuba", "festival": "17º Cinefantasy – Festival Internacional de Cine Fantástico", "pais": "Brazil", "destaque": "NAO", "tags": "", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 40, "filme_id": "las-vegas-cuba", "festival": "1ª Trânsito – Mostra Internacional de Cinema LGBT+", "pais": "Brazil", "destaque": "NAO", "tags": "Showcase", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 50, "filme_id": "las-vegas-cuba", "festival": "1º Festival Internacional de Cinema de Macaé – MAFF", "pais": "Brazil", "destaque": "SIM", "tags": "International Showcase", "premio_en": "★ Award: Best International Film, Popular Jury", "premio_pt": "★ Prêmio: Melhor Filme Internacional, Júri Popular", "premio_es": "★ Premio: Mejor Película Internacional, Jurado Popular"}, {"ordem": 60, "filme_id": "las-vegas-cuba", "festival": "7º Floripa Que Horror! Festival Internacional Cinema Fantástico", "pais": "Brazil", "destaque": "NAO", "tags": "", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 70, "filme_id": "las-vegas-cuba", "festival": "5ª Arder en la Frontera – Muestra de Cine Cuir Latinoamericano", "pais": "Argentina, Brazil, Paraguay", "destaque": "NAO", "tags": "Showcase", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 80, "filme_id": "las-vegas-cuba", "festival": "2º Festival Internacional de Cinema de Ribeirão Preto", "pais": "Brazil", "destaque": "NAO", "tags": "", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 90, "filme_id": "las-vegas-cuba", "festival": "2º Black Queer Festival", "pais": "Brazil", "destaque": "SIM", "tags": "", "premio_en": "★ Award: Best Experimental Performance – Owen Kane (Experimental category)", "premio_pt": "★ Prêmio: Melhor Performance Experimental – Owen Kane (categoria Experimental)", "premio_es": "★ Premio: Mejor Performance Experimental – Owen Kane (categoría Experimental)"}, {"ordem": 100, "filme_id": "las-vegas-cuba", "festival": "1º FICU – Festival Internacional de Cine Universitario", "pais": "Argentina", "destaque": "NAO", "tags": "Filmes de Fronteira Showcase", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 110, "filme_id": "las-vegas-cuba", "festival": "2ª Canarias Documental – Muestra Internacional de Cine", "pais": "Spain", "destaque": "NAO", "tags": "Showcase", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 10, "filme_id": "4-minutes", "festival": "37º Kinoforum – São Paulo International Short Film Festival", "pais": "Brazil", "destaque": "SIM", "tags": "National Premiere", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 20, "filme_id": "4-minutes", "festival": "1º FICU – Festival Internacional de Cine Universitario", "pais": "Argentina", "destaque": "SIM", "tags": "International Premiere", "premio_en": "★ Award: 1st Place, Certamen Sin Fronteras", "premio_pt": "★ Prêmio: 1º lugar, Certamen Sin Fronteras", "premio_es": "★ Premio: 1.er lugar, Certamen Sin Fronteras"}, {"ordem": 30, "filme_id": "4-minutes", "festival": "1ª Mostra Iguaçu", "pais": "Brazil", "destaque": "NAO", "tags": "Showcase", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 40, "filme_id": "4-minutes", "festival": "13ª Mostra Audiovisual Universitária – MAU", "pais": "Brazil", "destaque": "NAO", "tags": "University Showcase", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 50, "filme_id": "4-minutes", "festival": "24º NOIA – Festival Internacional do Audiovisual Universitário", "pais": "Brazil", "destaque": "NAO", "tags": "", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 10, "filme_id": "jena", "festival": "1º Festival Internacional de Cinema de Macaé – MAFF", "pais": "Brazil", "destaque": "NAO", "tags": "", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 20, "filme_id": "jena", "festival": "11º Festival Internacional de Cine de Quito – FICQ", "pais": "Ecuador", "destaque": "SIM", "tags": "International Premiere", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 30, "filme_id": "jena", "festival": "20º Festival Internacional de Cine de Villa de Leyva", "pais": "Colombia", "destaque": "SIM", "tags": "", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 40, "filme_id": "jena", "festival": "1º FICU – Festival Internacional de Cine Universitario", "pais": "Argentina", "destaque": "NAO", "tags": "Filmes de Fronteira Showcase", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 50, "filme_id": "jena", "festival": "2ª Canarias Documental – Muestra Internacional de Cine", "pais": "Spain", "destaque": "NAO", "tags": "Showcase", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 10, "filme_id": "zayon", "festival": "9º Cine Curtas Lapa – VIII Mostra Lapa Boêmia", "pais": "Brazil", "destaque": "SIM", "tags": "National Premiere, Showcase", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 20, "filme_id": "zayon", "festival": "1ª Mostra de Cinema Itapety – Panorama Nacional", "pais": "Brazil", "destaque": "NAO", "tags": "Showcase", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 30, "filme_id": "zayon", "festival": "Lift-Off Sessions 2025 – First-Time Filmmaker, Vol. 5 & 6", "pais": "United Kingdom", "destaque": "SIM", "tags": "International Premiere, Online", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 40, "filme_id": "zayon", "festival": "Madrid International Movie Awards", "pais": "Spain", "destaque": "NAO", "tags": "Online", "premio_en": "☆ Honorable Mention", "premio_pt": "☆ Menção honrosa", "premio_es": "☆ Mención honorífica"}, {"ordem": 50, "filme_id": "zayon", "festival": "Qinling Mountains Film Festival", "pais": "China", "destaque": "NAO", "tags": "", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 60, "filme_id": "zayon", "festival": "6º Encontro de Cinema do Interior Paulista", "pais": "Brazil", "destaque": "NAO", "tags": "", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 70, "filme_id": "zayon", "festival": "4ª Mostra Hip Hop Mulher", "pais": "Brazil", "destaque": "NAO", "tags": "Showcase", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 80, "filme_id": "zayon", "festival": "10º CUCIF – Cuzco Underground Cinema Festival", "pais": "Peru", "destaque": "SIM", "tags": "", "premio_en": "★ Award: Best Short Narrative Film", "premio_pt": "★ Prêmio: Melhor Curta-Metragem Narrativo", "premio_es": "★ Premio: Mejor Cortometraje Narrativo"}, {"ordem": 90, "filme_id": "zayon", "festival": "MBICR – Mostra Brasileira de Cinema Independente de Rua", "pais": "Brazil", "destaque": "NAO", "tags": "Showcase", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 100, "filme_id": "zayon", "festival": "Vórtice – Festival de Cine", "pais": "Colombia", "destaque": "NAO", "tags": "", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 110, "filme_id": "zayon", "festival": "Egyptian American Film Festival", "pais": "USA", "destaque": "NAO", "tags": "", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 120, "filme_id": "zayon", "festival": "11º San José International Film Awards", "pais": "Costa Rica", "destaque": "NAO", "tags": "", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 130, "filme_id": "zayon", "festival": "24º Curta Santos – Mostra Olhar Brasilis", "pais": "Brazil", "destaque": "NAO", "tags": "Showcase", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 140, "filme_id": "zayon", "festival": "1º Festival Internacional de Cinema de Macaé – MAFF", "pais": "Brazil", "destaque": "NAO", "tags": "", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 10, "filme_id": "the-bubble", "festival": "30ª É Tudo Verdade – It’s All True International Documentary Film Festival", "pais": "Brazil", "destaque": "SIM", "tags": "National Premiere", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 20, "filme_id": "the-bubble", "festival": "Extensive Brazilian Festival Circuit", "pais": "Brazil", "destaque": "SIM", "tags": "", "premio_en": "★ Award-Winning Documentary", "premio_pt": "★ Documentário premiado", "premio_es": "★ Documental premiado"}, {"ordem": 10, "filme_id": "bachicha", "festival": "LARB Territórios e Saberes 2026 – Editing", "pais": "Brazil", "destaque": "SIM", "tags": "Lab", "premio_en": "", "premio_pt": "", "premio_es": ""}, {"ordem": 10, "filme_id": "felina", "festival": "LARB Territórios e Saberes 2026 – Editing", "pais": "Brazil", "destaque": "SIM", "tags": "Lab", "premio_en": "", "premio_pt": "", "premio_es": ""}], "tags": [{"nome_en": "Experimental", "nome_pt": "Experimental", "nome_es": "Experimental", "tipo": "gênero", "estilo": "normal"}, {"nome_en": "Anthropocene", "nome_pt": "Antropoceno", "nome_es": "Antropoceno", "tipo": "gênero", "estilo": "normal"}, {"nome_en": "Brazil", "nome_pt": "Brasil", "nome_es": "Brasil", "tipo": "país", "estilo": "normal"}, {"nome_en": "Cuba", "nome_pt": "Cuba", "nome_es": "Cuba", "tipo": "país", "estilo": "normal"}, {"nome_en": "Documentary", "nome_pt": "Documentário", "nome_es": "Documental", "tipo": "gênero", "estilo": "normal"}, {"nome_en": "LGBTQIAPN+", "nome_pt": "LGBTQIAPN+", "nome_es": "LGBTQIAPN+", "tipo": "gênero", "estilo": "normal"}, {"nome_en": "Fiction", "nome_pt": "Ficção", "nome_es": "Ficción", "tipo": "gênero", "estilo": "normal"}, {"nome_en": "Dystopia", "nome_pt": "Distopia", "nome_es": "Distopía", "tipo": "gênero", "estilo": "normal"}, {"nome_en": "Congo", "nome_pt": "Congo", "nome_es": "Congo", "tipo": "país", "estilo": "normal"}, {"nome_en": "Venezuela", "nome_pt": "Venezuela", "nome_es": "Venezuela", "tipo": "país", "estilo": "normal"}, {"nome_en": "Bolívia", "nome_pt": "Bolívia", "nome_es": "Bolivia", "tipo": "país", "estilo": "normal"}, {"nome_en": "Paraguay", "nome_pt": "Paraguai", "nome_es": "Paraguay", "tipo": "país", "estilo": "normal"}, {"nome_en": "Ethnographic", "nome_pt": "Etnográfico", "nome_es": "Etnográfico", "tipo": "gênero", "estilo": "normal"}, {"nome_en": "Mexico", "nome_pt": "México", "nome_es": "México", "tipo": "país", "estilo": "normal"}, {"nome_en": "Drama", "nome_pt": "Drama", "nome_es": "Drama", "tipo": "gênero", "estilo": "normal"}, {"nome_en": "Sports", "nome_pt": "Esportes", "nome_es": "Deportes", "tipo": "gênero", "estilo": "normal"}, {"nome_en": "Dictatorship", "nome_pt": "Ditadura", "nome_es": "Dictadura", "tipo": "gênero", "estilo": "normal"}, {"nome_en": "Uruguay", "nome_pt": "Uruguai", "nome_es": "Uruguay", "tipo": "país", "estilo": "normal"}, {"nome_en": "Ecuador", "nome_pt": "Equador", "nome_es": "Ecuador", "tipo": "país", "estilo": "normal"}, {"nome_en": "Italy", "nome_pt": "Itália", "nome_es": "Italia", "tipo": "país", "estilo": "normal"}, {"nome_en": "Thriller", "nome_pt": "Thriller", "nome_es": "Thriller", "tipo": "gênero", "estilo": "normal"}, {"nome_en": "Fantastic", "nome_pt": "Fantástico", "nome_es": "Fantástico", "tipo": "gênero", "estilo": "normal"}, {"nome_en": "Autobiography", "nome_pt": "Autobiografia", "nome_es": "Autobiografía", "tipo": "gênero", "estilo": "normal"}, {"nome_en": "Indigenous", "nome_pt": "Indígena", "nome_es": "Indígena", "tipo": "gênero", "estilo": "normal"}, {"nome_en": "Spain", "nome_pt": "Espanha", "nome_es": "España", "tipo": "país", "estilo": "normal"}, {"nome_en": "National Premiere", "nome_pt": "Estreia nacional", "nome_es": "Estreno nacional", "tipo": "seleção", "estilo": "destaque"}, {"nome_en": "Mostra Limite section", "nome_pt": "Seção Mostra Limite", "nome_es": "Sección Mostra Limite", "tipo": "seleção", "estilo": "normal"}, {"nome_en": "International Premiere", "nome_pt": "Estreia internacional", "nome_es": "Estreno internacional", "tipo": "seleção", "estilo": "destaque"}, {"nome_en": "In Competition", "nome_pt": "Em competição", "nome_es": "En competencia", "tipo": "seleção", "estilo": "normal"}, {"nome_en": "Filmes de Fronteira Showcase", "nome_pt": "Filmes de Fronteira Showcase", "nome_es": "Filmes de Fronteira Showcase", "tipo": "seleção", "estilo": "normal"}, {"nome_en": "Otros Territorios", "nome_pt": "Otros Territorios", "nome_es": "Otros Territorios", "tipo": "seleção", "estilo": "normal"}, {"nome_en": "Cineclub", "nome_pt": "Cineclube", "nome_es": "Cineclub", "tipo": "seleção", "estilo": "normal"}, {"nome_en": "Showcase", "nome_pt": "Mostra", "nome_es": "Muestra", "tipo": "seleção", "estilo": "normal"}, {"nome_en": "International Showcase", "nome_pt": "Mostra internacional", "nome_es": "Muestra internacional", "tipo": "seleção", "estilo": "normal"}, {"nome_en": "University Showcase", "nome_pt": "Mostra universitária", "nome_es": "Muestra universitaria", "tipo": "seleção", "estilo": "normal"}, {"nome_en": "Online", "nome_pt": "Online", "nome_es": "Online", "tipo": "seleção", "estilo": "normal"}, {"nome_en": "Lab", "nome_pt": "Laboratório", "nome_es": "Laboratorio", "tipo": "seleção", "estilo": "normal"}, {"nome_en": "Argentina", "nome_pt": "Argentina", "nome_es": "Argentina", "tipo": "país", "estilo": "normal"}, {"nome_en": "China", "nome_pt": "China", "nome_es": "China", "tipo": "país", "estilo": "normal"}, {"nome_en": "Colombia", "nome_pt": "Colômbia", "nome_es": "Colombia", "tipo": "país", "estilo": "normal"}, {"nome_en": "Costa Rica", "nome_pt": "Costa Rica", "nome_es": "Costa Rica", "tipo": "país", "estilo": "normal"}, {"nome_en": "Peru", "nome_pt": "Peru", "nome_es": "Perú", "tipo": "país", "estilo": "normal"}, {"nome_en": "USA", "nome_pt": "EUA", "nome_es": "EE. UU.", "tipo": "país", "estilo": "normal"}, {"nome_en": "United Kingdom", "nome_pt": "Reino Unido", "nome_es": "Reino Unido", "tipo": "país", "estilo": "normal"}], "textos": [{"chave": "Films", "en": "Films", "pt": "Filmes", "es": "Películas"}, {"chave": "Contact", "en": "Contact", "pt": "Contato", "es": "Contacto"}, {"chave": "Distribution", "en": "Distribution", "pt": "Distribuição", "es": "Distribución"}, {"chave": "Phone", "en": "Phone", "pt": "Telefone", "es": "Teléfono"}, {"chave": "Our Catalog", "en": "Our Catalog", "pt": "Nosso Catálogo", "es": "Nuestro Catálogo"}, {"chave": "Year:", "en": "Year:", "pt": "Ano:", "es": "Año:"}, {"chave": "Countries:", "en": "Countries:", "pt": "Países:", "es": "Países:"}, {"chave": "Country:", "en": "Country:", "pt": "País:", "es": "País:"}, {"chave": "Runtime:", "en": "Runtime:", "pt": "Duração:", "es": "Duración:"}, {"chave": "Synopsis", "en": "Synopsis", "pt": "Sinopse", "es": "Sinopsis"}, {"chave": "About the film", "en": "About the film", "pt": "Sobre o filme", "es": "Sobre la película"}, {"chave": "Click to Watch", "en": "Click to Watch", "pt": "Clique para assistir", "es": "Haz clic para ver"}, {"chave": "Password:", "en": "Password:", "pt": "Senha:", "es": "Contraseña:"}, {"chave": "Copy", "en": "Copy", "pt": "Copiar", "es": "Copiar"}, {"chave": "Copied", "en": "Copied", "pt": "Copiado", "es": "Copiado"}, {"chave": "Select to copy", "en": "Select to copy", "pt": "Selecione para copiar", "es": "Selecciona para copiar"}, {"chave": "Watch on Vimeo", "en": "Watch on Vimeo", "pt": "Assistir no Vimeo", "es": "Ver en Vimeo"}, {"chave": "Director", "en": "Director", "pt": "Direção", "es": "Dirección"}, {"chave": "Screenwriter", "en": "Screenwriter", "pt": "Roteiro", "es": "Guion"}, {"chave": "Production Companies", "en": "Production Companies", "pt": "Produtoras", "es": "Productoras"}, {"chave": "Distribution Company", "en": "Distribution Company", "pt": "Distribuidora", "es": "Distribuidora"}, {"chave": "Sound", "en": "Sound", "pt": "Som", "es": "Sonido"}, {"chave": "Language", "en": "Language", "pt": "Idioma", "es": "Idioma"}, {"chave": "Subtitles", "en": "Subtitles", "pt": "Legendas", "es": "Subtítulos"}, {"chave": "Budget", "en": "Budget", "pt": "Orçamento", "es": "Presupuesto"}, {"chave": "Status", "en": "Status", "pt": "Status", "es": "Estado"}, {"chave": "Stage", "en": "Stage", "pt": "Etapa", "es": "Etapa"}, {"chave": "Delivery Date", "en": "Delivery Date", "pt": "Data de entrega", "es": "Fecha de entrega"}, {"chave": "Festival Selections & Awards", "en": "Festival Selections & Awards", "pt": "Seleções em Festivais e Prêmios", "es": "Selecciones en Festivales y Premios"}, {"chave": "Lab Selections", "en": "Lab Selections", "pt": "Seleções em Laboratórios", "es": "Selecciones en Laboratorios"}, {"chave": "Show highlights only", "en": "Show highlights only", "pt": "Mostrar apenas destaques", "es": "Mostrar solo destacados"}, {"chave": "Release year", "en": "Release year", "pt": "Release year", "es": "Release year"}, {"chave": "Back to top", "en": "Back to top", "pt": "Back to top", "es": "Back to top"}, {"chave": "Highlights", "en": "Highlights", "pt": "Highlights", "es": "Highlights"}, {"chave": "Genre", "en": "Genre", "pt": "Genre", "es": "Genre"}, {"chave": "Go to section", "en": "Go to section", "pt": "Go to section", "es": "Go to section"}, {"chave": "Previous", "en": "Previous", "pt": "Previous", "es": "Previous"}, {"chave": "Next", "en": "Next", "pt": "Next", "es": "Next"}, {"chave": "Presentation", "en": "Presentation", "pt": "Presentation", "es": "Presentation"}, {"chave": "Cover", "en": "Cover", "pt": "Capa", "es": "Portada"}, {"chave": "Work in Progress", "en": "Work in Progress", "pt": "Work in Progress", "es": "Work in Progress"}, {"chave": "Film School Project: EICTV Master’s Program in Filmmaking", "en": "Film School Project: EICTV Master’s Program in Filmmaking", "pt": "Projeto de escola de cinema: Mestrado em Realização Cinematográfica da EICTV", "es": "Proyecto de escuela de cine: Maestría en Realización Cinematográfica de la EICTV"}, {"chave": "Film School Project: UNILA Film Graduation", "en": "Film School Project: UNILA Film Graduation", "pt": "Projeto de escola de cinema: Graduação em Cinema da UNILA", "es": "Proyecto de escuela de cine: Graduación en Cine de la UNILA"}, {"chave": "Release year", "en": "Release year", "pt": "Ano de lançamento", "es": "Año de estreno"}, {"chave": "Back to top", "en": "Back to top", "pt": "Voltar ao topo", "es": "Volver arriba"}, {"chave": "Highlights", "en": "Highlights", "pt": "Destaques", "es": "Destacados"}, {"chave": "Genre", "en": "Genre", "pt": "Gênero", "es": "Género"}, {"chave": "Go to section", "en": "Go to section", "pt": "Ir para a seção", "es": "Ir a la sección"}, {"chave": "Previous", "en": "Previous", "pt": "Anterior", "es": "Anterior"}, {"chave": "Next", "en": "Next", "pt": "Próximo", "es": "Siguiente"}, {"chave": "Presentation", "en": "Presentation", "pt": "Apresentação", "es": "Presentación"}]};
+const TERMS = {"Experimental": {"pt": "Experimental", "es": "Experimental"}, "Anthropocene": {"pt": "Antropoceno", "es": "Antropoceno"}, "Documentary": {"pt": "Documentário", "es": "Documental"}, "Fiction": {"pt": "Ficção", "es": "Ficción"}, "Dystopia": {"pt": "Distopia", "es": "Distopía"}, "Ethnographic": {"pt": "Etnográfico", "es": "Etnográfico"}, "Drama": {"pt": "Drama", "es": "Drama"}, "Sports": {"pt": "Esportes", "es": "Deportes"}, "Dictatorship": {"pt": "Ditadura", "es": "Dictadura"}, "Thriller": {"pt": "Thriller", "es": "Thriller"}, "Fantastic": {"pt": "Fantástico", "es": "Fantástico"}, "Autobiography": {"pt": "Autobiografia", "es": "Autobiografía"}, "Indigenous": {"pt": "Indígena", "es": "Indígena"}, "LGBTQIAPN+": {"pt": "LGBTQIAPN+", "es": "LGBTQIAPN+"}, "Doc": {"pt": "Doc", "es": "Doc"}, "Brazil": {"pt": "Brasil", "es": "Brasil"}, "Cuba": {"pt": "Cuba", "es": "Cuba"}, "Spain": {"pt": "Espanha", "es": "España"}, "Congo": {"pt": "Congo", "es": "Congo"}, "Venezuela": {"pt": "Venezuela", "es": "Venezuela"}, "Bolívia": {"pt": "Bolívia", "es": "Bolivia"}, "Mexico": {"pt": "México", "es": "México"}, "Argentina": {"pt": "Argentina", "es": "Argentina"}, "Paraguay": {"pt": "Paraguai", "es": "Paraguay"}, "Colombia": {"pt": "Colômbia", "es": "Colombia"}, "Ecuador": {"pt": "Equador", "es": "Ecuador"}, "Peru": {"pt": "Peru", "es": "Perú"}, "USA": {"pt": "EUA", "es": "EE. UU."}, "China": {"pt": "China", "es": "China"}, "Costa Rica": {"pt": "Costa Rica", "es": "Costa Rica"}, "United Kingdom": {"pt": "Reino Unido", "es": "Reino Unido"}, "Uruguay": {"pt": "Uruguai", "es": "Uruguay"}, "Italy": {"pt": "Itália", "es": "Italia"}, "Spanish": {"pt": "Espanhol", "es": "Español"}, "Portuguese": {"pt": "Português", "es": "Portugués"}, "English": {"pt": "Inglês", "es": "Inglés"}, "French": {"pt": "Francês", "es": "Francés"}, "Guarani": {"pt": "Guarani", "es": "Guaraní"}, "Tupi Guarani": {"pt": "Tupi-Guarani", "es": "Tupí-Guaraní"}, "Stereo": {"pt": "Estéreo", "es": "Estéreo"}, "Stereo + 5.1": {"pt": "Estéreo + 5.1", "es": "Estéreo + 5.1"}, "No Spoken Language": {"pt": "Sem diálogos", "es": "Sin diálogos"}, "In Competition": {"pt": "Em competição", "es": "En competencia"}, "National Premiere": {"pt": "Estreia nacional", "es": "Estreno nacional"}, "International Premiere": {"pt": "Estreia internacional", "es": "Estreno internacional"}, "Mostra Limite section": {"pt": "Seção Mostra Limite", "es": "Sección Mostra Limite"}, "Cineclub": {"pt": "Cineclube", "es": "Cineclub"}, "International Showcase": {"pt": "Mostra internacional", "es": "Muestra internacional"}, "Showcase": {"pt": "Mostra", "es": "Muestra"}, "University Showcase": {"pt": "Mostra universitária", "es": "Muestra universitaria"}, "Online": {"pt": "Online", "es": "Online"}, "Lab": {"pt": "Laboratório", "es": "Laboratorio"}};
+const ACCENT = {"ballena": "#ff2a2a", "las-vegas-cuba": "#ff6a1a", "4-minutes": "#ff2d9b", "jena": "#ffa11f", "zayon": "#3ecf6a", "the-bubble": "#b86bff", "bachicha": "#4a8cff", "felina": "#ff4d4d", "meat-house": "#ffadbd", "sertao-desconhecido": "#f2dfae", "an-illegal-camera": "#22d3d3"};
+const EXTRA = {
+  'See all': { en: 'See all', pt: 'Ver todas as', es: 'Ver las' },
+  'selection': { en: ['selection', 'selections'], pt: ['seleção', 'seleções'], es: ['selección', 'selecciones'] },
+  'award': { en: ['award', 'awards'], pt: ['prêmio', 'prêmios'], es: ['premio', 'premios'] },
+  'mention': { en: ['honorable mention', 'honorable mentions'], pt: ['menção honrosa', 'menções honrosas'], es: ['mención honorífica', 'menciones honoríficas'] },
+  'Year:': { en: 'Year: ', pt: 'Ano: ', es: 'Año: ' },
+  'Countries:': { en: 'Countries: ', pt: 'Países: ', es: 'Países: ' },
+  'Runtime:': { en: 'Runtime: ', pt: 'Duração: ', es: 'Duración: ' },
+  'Genre': { en: 'Genre', pt: 'Gênero', es: 'Género' },
+};
+const LANG_TAG = { en: 'en', pt: 'pt-BR', es: 'es' };
+let lang = 'en';
+let data = null;
+let UI = {};
+let TAG = {};
+
+function parseCSV(text) {
+  const rows = []; let row = []; let cur = ''; let q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; }
+      else cur += c;
+    } else {
+      if (c === '"') q = true;
+      else if (c === ',') { row.push(cur); cur = ''; }
+      else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+      else if (c !== '\r') cur += c;
+    }
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+
+async function loadSheet(name) {
+  const url = `https://docs.google.com/spreadsheets/d/${CONFIG.sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(name)}`;
+  const r = await fetch(url, { cache: 'no-store' });
+  if (!r.ok) throw new Error('sheet ' + name);
+  const rows = parseCSV(await r.text());
+  const keys = rows[0].map(k => k.trim());
+  return rows.slice(2)
+    .filter(rw => rw.some(c => c.trim() !== ''))
+    .map(rw => Object.fromEntries(keys.map((k, i) => [k, (rw[i] || '').trim()])));
+}
+
+async function loadAll() {
+  try {
+    const [filmes, festivais, tags, textos] = await Promise.all(['filmes', 'festivais', 'tags', 'textos'].map(loadSheet));
+    if (!filmes.length) throw new Error('empty');
+    return { filmes, festivais, tags, textos, origem: 'planilha' };
+  } catch (e) {
+    console.warn('Usando dados de reserva:', e);
+    return { ...FALLBACK, origem: 'reserva' };
+  }
+}
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const splitList = s => (s ? String(s).split(',').map(x => x.trim()).filter(Boolean) : []);
+const L = (o, f) => o[`${f}_${lang}`] || o[`${f}_en`] || '';
+const imgSrc = v => (!v ? '' : /^https?:/.test(v) ? v : 'img/' + v);
+function T(k) {
+  const e = UI[k];
+  if (e && e[lang]) return e[lang];
+  if (EXTRA[k] && typeof EXTRA[k][lang] === 'string') return EXTRA[k][lang];
+  return k;
+}
+function plural(key, n) {
+  const e = EXTRA[key];
+  return n === 1 ? e[lang][0] : e[lang][1];
+}
+function term(x) {
+  if (lang === 'en') return x;
+  return splitList(x).map(p => (TERMS[p] ? TERMS[p][lang] : p)).join(', ');
+}
+function tagName(en) {
+  if (lang === 'en') return en;
+  const t = TAG[en];
+  return t ? (t['nome_' + lang] || en) : en;
+}
+function indexData() {
+  UI = {};
+  data.textos.forEach(t => { UI[t.chave] = { en: t.en, pt: t.pt, es: t.es }; });
+  TAG = {};
+  data.tags.forEach(t => { TAG[t.nome_en] = t; });
+}
+
+function prepFilms() {
+  return data.filmes
+    .filter(f => String(f.visivel).toUpperCase() === 'TRUE')
+    .sort((a, b) => Number(a.ordem) - Number(b.ordem));
+}
+
+function prepFestivals(filmId) {
+  const rows = data.festivais
+    .filter(x => x.filme_id === filmId)
+    .sort((a, b) => Number(a.ordem) - Number(b.ordem));
+  const out = [];
+  for (const r of rows) {
+    const prem = (r.premio_en || r.premio_pt || r.premio_es)
+      ? { en: r.premio_en, pt: r.premio_pt, es: r.premio_es } : null;
+    const last = out[out.length - 1];
+    if (last && last.festival === r.festival) {
+      if (prem) last.premios.push(prem);
+      splitList(r.tags).forEach(t => { if (!last.tags.includes(t)) last.tags.push(t); });
+      if (r.destaque === 'SIM') last.destaque = true;
+    } else {
+      out.push({ festival: r.festival, pais: r.pais, destaque: r.destaque === 'SIM', tags: splitList(r.tags), premios: prem ? [prem] : [] });
+    }
+  }
+  return out;
+}
+
+function countText(entries) {
+  const sel = entries.length;
+  let aw = 0, men = 0;
+  entries.forEach(e => e.premios.forEach(p => { if ((p.en || '').startsWith('☆')) men++; else aw++; }));
+  let s = `${sel} ${plural('selection', sel)}`;
+  if (aw) s += ` · ${aw} ${plural('award', aw)}`;
+  if (men) s += ` · ${men} ${plural('mention', men)}`;
+  return s;
+}
+
+const ICON_GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9S14.500 18.500 12 21c-2.500-2.500-3.800-5.500-3.800-9S9.500 5.500 12 3Z"/></svg>';
+const ICON_CLOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>';
+
+function itemHTML(e) {
+  const tags = e.tags.map(t => {
+    const premiere = TAG[t] && TAG[t].estilo === 'destaque';
+    return `<span class="tag${premiere ? ' premiere' : ''}">${esc(tagName(t))}</span>`;
+  }).join('');
+  const prem = e.premios.map(p => {
+    const txt = p[lang] || p.en;
+    const cls = (p.en || '').startsWith('☆') ? 'award mention' : 'award';
+    return `<p class="${cls}">${esc(txt)}</p>`;
+  }).join('');
+  return `<li><div class="row"><span class="fname">${esc(e.festival)}</span><span class="country">${esc(term(e.pais))}</span></div>${tags ? `<div class=tags>${tags}</div>` : ''}${prem}</li>`;
+}
+
+function panelHTML(entries) {
+  if (!entries.length) return '';
+  const hl = entries.filter(e => e.destaque);
+  const preview = hl.length ? hl : entries;
+  let details = '';
+  if (hl.length && hl.length < entries.length) {
+    details = `<details><summary><span class="more">${esc(T('See all'))} ${entries.length} ${plural('selection', entries.length)}</span><span class="less">${esc(T('Show highlights only'))}</span><span class="chev" aria-hidden="true"></span></summary><ol>${entries.map(itemHTML).join('')}</ol></details>`;
+  }
+  return `<div class="panel"><div class="phead"><h3 class="ptitle">${esc(T('Festival Selections & Awards'))}</h3><span class="count">${esc(countText(entries))}</span></div><ol class="preview" aria-label="Highlights">${preview.map(itemHTML).join('')}</ol>${details}</div>`;
+}
+
+function filmHTML(f, entries) {
+  const title = L(f, 'titulo');
+  const genres = splitList(f.generos).map(g => `<li>${esc(tagName(g))}</li>`).join('');
+  const countries = splitList(f.paises).map(p => tagName(p)).join(', ');
+  const yr = f.ano ? `<li class="yr"><span class="sr">${esc(T('Year:'))}</span>${esc(f.ano)}</li>` : '';
+  const ctry = countries ? `<li class="countries">${ICON_GLOBE}<span class="sr">${esc(T('Countries:'))}</span><span class="list">${splitList(f.paises).map(p => `<span>${esc(tagName(p))}</span>`).join('')}</span></li>` : '';
+  const time = f.duracao ? `<li class="time">${ICON_CLOCK}<span class="sr">${esc(T('Runtime:'))}</span>${esc(f.duracao)}</li>` : '';
+  const watch = f.video_id ? `<details class="watch"><summary><span class="play" aria-hidden="true"></span>${esc(T('Click to Watch'))}<span class="chev" aria-hidden="true"></span></summary><div class="screener"><div class="player"><iframe data-src="https://player.vimeo.com/video/${esc(f.video_id)}?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" title="${esc(title)} – Vimeo player" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a href="${esc(f.video_url)}" target="_blank" rel="noopener">${esc(f.video_url)}</a><span class="pw">${esc(T('Password:'))} <code>${esc(f.video_senha)}</code> <button type="button" data-copy="${esc(f.video_senha)}">${esc(T('Copy'))}</button></span></div></details>` : '';
+  const people = [];
+  if (f.diretor) people.push(`<div><dt>${esc(T('Director'))}</dt><dd>${splitList(f.diretor).map(n => `<span>${esc(n)}</span>`).join('')}</dd></div>`);
+  if (f.roteiro) people.push(`<div><dt>${esc(T('Screenwriter'))}</dt><dd>${splitList(f.roteiro).map(n => `<span>${esc(n)}</span>`).join('')}</dd></div>`);
+  const comps = [];
+  if (f.produtoras) comps.push(`<div><dt>${esc(T('Production Companies'))}</dt><dd>${splitList(f.produtoras).map(n => `<span>${esc(n)}</span>`).join('')}</dd></div>`);
+  if (f.distribuidora) comps.push(`<div><dt>${esc(T('Distribution Company'))}</dt><dd>${splitList(f.distribuidora).map(n => `<span>${esc(n)}</span>`).join('')}</dd></div>`);
+  const grid = [];
+  if (f.som) grid.push(`<div><dt>${esc(T('Sound'))}</dt><dd>${esc(term(f.som))}</dd></div>`);
+  if (f.idioma) grid.push(`<div><dt>${esc(T('Language'))}</dt><dd>${esc(term(f.idioma))}</dd></div>`);
+  if (f.legendas) grid.push(`<div><dt>${esc(T('Subtitles'))}</dt><dd>${esc(term(f.legendas))}</dd></div>`);
+  if (f.orcamento) grid.push(`<div><dt>${esc(T('Budget'))}</dt><dd>${esc(f.orcamento)}</dd></div>`);
+  let wip = '';
+  if (f.wip === 'SIM') {
+    const st = [];
+    if (L(f, 'status')) st.push(`<div><dt>${esc(T('Status'))}</dt><dd>${esc(L(f, 'status'))}</dd></div>`);
+    if (L(f, 'etapa')) st.push(`<div><dt>${esc(T('Stage'))}</dt><dd>${esc(L(f, 'etapa'))}</dd></div>`);
+    if (L(f, 'previsao')) st.push(`<div><dt>${esc(T('Delivery Date'))}</dt><dd>${esc(L(f, 'previsao'))}</dd></div>`);
+    wip = `<p class="wiphead">${esc(T('Work in Progress'))}</p>` + (st.length ? `<dl class="status">${st.join('')}</dl>` : '');
+  }
+  const kicker = f.wip === 'SIM' ? `<p class="kicker">${esc(T('Work in Progress'))}</p>` : '';
+  const school = L(f, 'escola') ? `<p class="school">${esc(L(f, 'escola'))}</p>` : '';
+  return `<section class="slide film" id="${esc(f.id)}" style="--accent:${ACCENT[f.id] || '#e43b3e'}" aria-label="${esc(title)}">
+ <div class="band" aria-hidden="true"></div>
+ <div class="wrap">
+  <header class="hero">
+   <div class="titles">
+    ${kicker}
+    <h2 class="short">${esc(title)}</h2>
+    <div class="specs"><ul class="genres" aria-label="${esc(T('Genre'))}">${genres}</ul><ul class="info">${yr}${ctry}${time}</ul></div>
+   </div>
+   <figure><img src="${esc(imgSrc(f.imagem))}" alt=""></figure>
+  </header>
+  <div class="body">
+   <div class="story">
+    <h3 class="lab">${esc(T('Synopsis'))}</h3>
+    <p class="logline">${esc(L(f, 'logline'))}</p>
+    <h3 class="lab">${esc(T('About the film'))}</h3>
+    <p class="about">${esc(L(f, 'sobre'))}</p>
+    ${watch}
+   </div>
+   <div class="tech">
+    <div class="ficha">${school}${people.length ? `<dl class="people">${people.join('')}</dl>` : ''}${comps.length ? `<dl class="comps">${comps.join('')}</dl>` : ''}${grid.length ? `<dl class="grid2">${grid.join('')}</dl>` : ''}${wip}</div>
+   </div>
+  </div>
+  ${panelHTML(entries)}
+ </div>
+</section>`;
+}
+
+function catalogHTML(films) {
+  return films.map(f => {
+    const badge = f.wip === 'SIM'
+      ? `<b class="wip" title="${esc(T('Work in Progress'))}">WIP</b>`
+      : (f.ano ? `<b class="year" title="${esc(T('Release year'))}">${esc(f.ano)}</b>` : '');
+    const genres = splitList(f.generos).map(g => `<i>${esc(tagName(g))}</i>`).join('');
+    return `<li><a href="#${esc(f.id)}" style="--accent:${ACCENT[f.id] || '#e43b3e'}"><img src="${esc(imgSrc(f.imagem))}" alt=""><div class="head"><span>${esc(L(f, 'titulo'))} ${badge}</span><small>${genres}</small></div></a></li>`;
+  }).join('');
+}
+
+function applyStatic() {
+  document.documentElement.lang = LANG_TAG[lang];
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = T(el.dataset.t); });
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  document.getElementById('prev').setAttribute('aria-label', T('Previous'));
+  document.getElementById('next').setAttribute('aria-label', T('Next'));
+  document.getElementById('jump').setAttribute('aria-label', T('Go to section'));
+}
+
+function render(keepId) {
+  const films = prepFilms();
+  const fest = {};
+  films.forEach(f => { fest[f.id] = prepFestivals(f.id); });
+  document.getElementById('catalog-grid').innerHTML = catalogHTML(films);
+  document.getElementById('film-sections').innerHTML = films.map(f => filmHTML(f, fest[f.id])).join('');
+  const jump = document.getElementById('jump');
+  const opts = [['cover', T('Cover')], ['films', T('Films')]]
+    .concat(films.map(f => [f.id, L(f, 'titulo')]))
+    .concat([['contact', T('Contact')]]);
+  jump.innerHTML = opts.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('');
+  applyStatic();
+  if (keepId && document.getElementById(keepId)) jump.value = keepId;
+  fitTitles();
+  sync();
+  if (keepId && document.getElementById(keepId)) document.getElementById(keepId).scrollIntoView({ behavior: 'auto' });
+}
+
+const slides = () => [...document.querySelectorAll('.slide')];
+let cur = 0;
+function sync() {
+  const bar = document.querySelector('nav');
+  bar.classList.toggle('off', scrollY < 80);
+  let i = 0;
+  slides().forEach((s, n) => { if (s.getBoundingClientRect().top <= innerHeight * 0.4) i = n; });
+  cur = i;
+  const sl = slides();
+  if (sl[i]) document.getElementById('jump').value = sl[i].id;
+}
+function go(i) {
+  const sl = slides();
+  cur = Math.max(0, Math.min(sl.length - 1, i));
+  sl[cur].scrollIntoView();
+  document.getElementById('jump').value = sl[cur].id;
+}
+function fitTitles() {
+  document.querySelectorAll('.film h2').forEach(h => {
+    h.style.fontSize = '';
+    let s = parseFloat(getComputedStyle(h).fontSize);
+    while (h.scrollWidth > h.clientWidth && s > 16) { s -= 1; h.style.fontSize = s + 'px'; }
+  });
+}
+
+function setLang(l) {
+  const current = slides()[cur] ? slides()[cur].id : 'cover';
+  lang = l;
+  render(current);
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  document.getElementById('catalog-grid').innerHTML = '';
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  document.getElementById('prev').onclick = () => go(cur - 1);
+  document.getElementById('next').onclick = () => go(cur + 1);
+  document.getElementById('jump').onchange = e => { const sl = slides(); const i = sl.findIndex(s => s.id === e.target.value); if (i >= 0) go(i); };
+  addEventListener('keydown', e => {
+    if (e.target.tagName === 'SELECT' || e.altKey || e.metaKey || e.ctrlKey) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+  });
+  addEventListener('scroll', sync, { passive: true });
+  addEventListener('resize', fitTitles);
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-copy]');
+    if (!b) return;
+    const done = t => { b.textContent = t; setTimeout(() => { b.textContent = T('Copy'); }, 1600); };
+    navigator.clipboard.writeText(b.dataset.copy).then(() => done(T('Copied')), () => done(T('Select to copy')));
+  });
+  document.addEventListener('toggle', e => {
+    const d = e.target;
+    if (!(d instanceof HTMLDetailsElement) || !d.classList.contains('watch')) return;
+    const f = d.querySelector('iframe');
+    if (!f) return;
+    if (d.open) { if (!f.hasAttribute('src')) f.src = f.dataset.src; }
+    else f.removeAttribute('src');
+  }, true);
+  data = await loadAll();
+  indexData();
+  render();
+});
+})();
+
+</script>
+</body>
+</html>
