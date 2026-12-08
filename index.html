@@ -92,6 +92,7 @@ h2{font-size:clamp(40px,6vw,76px);line-height:.95;font-weight:900;text-transform
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 figure img{width:100%;max-height:62vh;object-fit:contain;border-radius:4px}
 #ballena figure img{width:auto;max-width:90%}
+.hero figure{display:flex;justify-content:flex-end}
 .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;padding:32px 0}
 .lab{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);padding:8px 0 12px}
 .logline{font-size:21px;line-height:1.5;font-weight:600;text-wrap:pretty;padding-bottom:20px;margin-bottom:12px;border-bottom:1px solid var(--line)}
@@ -207,7 +208,6 @@ details[open] .chev{transform:rotate(225deg);margin:4px 0 0}
 .lang button:hover,.lang button:focus-visible,.lang button[aria-pressed=true]{background:var(--brand);color:#050506}
 .cover{border-bottom:0}
 @media(min-width:821px){.lang button{font-size:clamp(9px,min(12.96px,calc((100vw - 2*clamp(16px,4vw,48px))*.0108),calc(max(160vh,860px)*.0108)),13px)}}
-@media(min-width:901px){.lang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;justify-items:center}}
 </style>
 </head>
 <body>
