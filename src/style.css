@@ -59,14 +59,12 @@ nav{display:none!important}
 .wip{display:inline-block;vertical-align:2px;margin-left:8px;font-size:11px;letter-spacing:.08em;line-height:1.6;padding:0 8px;border-radius:99px;border:1px solid var(--accent);color:var(--accent)}
 .year{display:inline-block;vertical-align:baseline;margin-left:2px;line-height:1;font-size:12px;letter-spacing:.08em;color:var(--accent)}
 .grid .head{display:flex;align-items:flex-end;gap:10px}
-.grid .head span{flex:0 1 auto;min-width:0;max-width:60%}
-/* single line of genres: whatever does not fit wraps below and is clipped, last genre first */
-.grid small{flex:1 1 0;min-width:0;height:20px;overflow:hidden;display:flex;flex-wrap:wrap;justify-content:flex-end;align-content:flex-start;gap:10px 10px}
+.grid .head span{flex:0 0 auto;min-width:0;white-space:nowrap}
+.grid .head b{flex:0 0 auto;white-space:nowrap}
+/* uma linha só: gêneros que não cabem saem pelo fim da lista (fitTags), nunca quebram para outra linha */
+.grid small{flex:1 1 0;min-width:0;height:20px;overflow:hidden;display:flex;flex-wrap:nowrap;justify-content:flex-end;align-items:center;gap:10px 10px}
 .grid small::before{content:"";width:0;height:20px;margin-right:-10px}
 .grid small i{font-style:normal;white-space:nowrap;font-size:10px;font-weight:400;letter-spacing:.04em;text-transform:uppercase;height:20px;line-height:20px;color:var(--accent)}
-/* menos colunas no catálogo quando as tags não cabem (fitTags); nunca mais colunas que o padrão da tela */
-.grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.grid.cols-1{grid-template-columns:minmax(0,1fr)}
 .grid span{display:block;font-size:17px;line-height:1.35;font-weight:800;text-transform:uppercase}
 .film{display:block;padding-top:0}
 .band{height:clamp(97px,calc(16vh + 9px),169px);margin:0 calc(-1 * clamp(16px,4vw,48px)) 48px;background:var(--accent)}

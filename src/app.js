@@ -319,36 +319,23 @@ function fitTitles() {
 }
 
 function fitTags() {
-  // regra: sempre pelo menos 2 tags visíveis numa linha, sem quebra de linha.
-  // 1) se a tag Documentary ocupar o espaço, ela vira a forma curta (Doc / Docu);
-  // 2) se ainda faltar, o catálogo perde colunas (3 → 2 → 1) até as tags caberem.
-  const grid = document.getElementById('catalog-grid');
-  const smalls = [...grid.querySelectorAll('small')];
-  const rowsOf = s => [...s.querySelectorAll('i')];
-  const visibleIn = s => {
+  // regra: cada card do catálogo tem uma linha só, sem quebra.
+  // 1) se faltar espaço, Documentary vira a forma curta (Doc / Docu);
+  // 2) se ainda não couber, os gêneros saem do fim da lista até caber, com no mínimo um.
+  const fits = s => {
     const box = s.getBoundingClientRect();
-    return rowsOf(s).filter(t => {
+    return [...s.querySelectorAll('i:not([hidden])')].every(t => {
       const r = t.getBoundingClientRect();
-      return r.top - box.top < 2 && r.right <= box.right + 1;
-    }).length;
+      return r.left >= box.left - 1 && r.right <= box.right + 1;
+    });
   };
-  const fitAll = () => smalls.map(s => {
-    rowsOf(s).filter(t => t.dataset.doc).forEach(t => { t.textContent = t.dataset.full; });
-    if (visibleIn(s) >= 2 || rowsOf(s).length < 2) return true;
-    rowsOf(s).filter(t => t.dataset.doc).forEach(t => { t.textContent = DOC_SHORT[lang]; });
-    return visibleIn(s) >= 2 || rowsOf(s).length < 2;
-  }).every(Boolean);
-  const defaultCols = () => {
-    grid.classList.remove('cols-2', 'cols-1');
-    return getComputedStyle(grid).gridTemplateColumns.split(' ').length;
-  };
-  const base = defaultCols();
-  const levels = [base, ...[2, 1].filter(c => c < base)];
-  for (const c of levels) {
-    grid.classList.remove('cols-2', 'cols-1');
-    if (c < base) grid.classList.add('cols-' + c);
-    if (fitAll()) return;
-  }
+  document.querySelectorAll('#catalog-grid small').forEach(s => {
+    const items = [...s.querySelectorAll('i')];
+    items.forEach(t => { t.hidden = false; if (t.dataset.doc) t.textContent = t.dataset.full; });
+    if (fits(s)) return;
+    items.filter(t => t.dataset.doc).forEach(t => { t.textContent = DOC_SHORT[lang]; });
+    for (let k = items.length - 1; k >= 1 && !fits(s); k--) items[k].hidden = true;
+  });
 }
 
 function setLang(l) {
