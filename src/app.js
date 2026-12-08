@@ -14,6 +14,8 @@ const EXTRA = {
   'Genre': { en: 'Genre', pt: 'Gênero', es: 'Género' },
 };
 const LANG_TAG = { en: 'en', pt: 'pt-BR', es: 'es' };
+// forma curta da tag Documentary, usada no catálogo só quando faltam tags visíveis
+const DOC_SHORT = { en: 'Doc', pt: 'Doc', es: 'Docu' };
 let lang = 'en';
 let data = null;
 let UI = {};
@@ -226,7 +228,9 @@ function catalogHTML(films) {
     const badge = f.wip === 'SIM'
       ? `<b class="wip" title="${esc(T('Work in Progress'))}">WIP</b>`
       : (f.ano ? `<b class="year" title="${esc(T('Release year'))}">${esc(f.ano)}</b>` : '');
-    const genres = splitList(f.generos).map(g => `<i>${esc(tagName(g))}</i>`).join('');
+    const genres = splitList(f.generos).map(g => g === 'Documentary'
+      ? `<i data-doc="1" data-full="${esc(tagName(g))}">${esc(tagName(g))}</i>`
+      : `<i>${esc(tagName(g))}</i>`).join('');
     return `<li><a href="#${esc(f.id)}" style="--accent:${ACCENT[f.id] || '#e43b3e'}"><img src="${esc(imgSrc(f.imagem))}" alt=""><div class="head"><span>${esc(L(f, 'titulo'))} ${badge}</span><small>${genres}</small></div></a></li>`;
   }).join('');
 }
@@ -302,6 +306,40 @@ function fitTitles() {
     let s = parseFloat(getComputedStyle(p).fontSize);
     while (p.scrollWidth > p.clientWidth && s > 7) { s -= 0.5; p.style.fontSize = s + 'px'; }
   });
+  fitTags();
+}
+
+function fitTags() {
+  // regra: sempre pelo menos 2 tags visíveis numa linha, sem quebra de linha.
+  // 1) se a tag Documentary ocupar o espaço, ela vira a forma curta (Doc / Docu);
+  // 2) se ainda faltar, o catálogo perde colunas (3 → 2 → 1) até as tags caberem.
+  const grid = document.getElementById('catalog-grid');
+  const smalls = [...grid.querySelectorAll('small')];
+  const rowsOf = s => [...s.querySelectorAll('i')];
+  const visibleIn = s => {
+    const box = s.getBoundingClientRect();
+    return rowsOf(s).filter(t => {
+      const r = t.getBoundingClientRect();
+      return r.top - box.top < 2 && r.right <= box.right + 1;
+    }).length;
+  };
+  const fitAll = () => smalls.map(s => {
+    rowsOf(s).filter(t => t.dataset.doc).forEach(t => { t.textContent = t.dataset.full; });
+    if (visibleIn(s) >= 2 || rowsOf(s).length < 2) return true;
+    rowsOf(s).filter(t => t.dataset.doc).forEach(t => { t.textContent = DOC_SHORT[lang]; });
+    return visibleIn(s) >= 2 || rowsOf(s).length < 2;
+  }).every(Boolean);
+  const defaultCols = () => {
+    grid.classList.remove('cols-2', 'cols-1');
+    return getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+  };
+  const base = defaultCols();
+  const levels = [base, ...[2, 1].filter(c => c < base)];
+  for (const c of levels) {
+    grid.classList.remove('cols-2', 'cols-1');
+    if (c < base) grid.classList.add('cols-' + c);
+    if (fitAll()) return;
+  }
 }
 
 function setLang(l) {

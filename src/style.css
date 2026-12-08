@@ -64,6 +64,9 @@ nav{display:none!important}
 .grid small{flex:1 1 0;min-width:0;height:20px;overflow:hidden;display:flex;flex-wrap:wrap;justify-content:flex-end;align-content:flex-start;gap:10px 10px}
 .grid small::before{content:"";width:0;height:20px;margin-right:-10px}
 .grid small i{font-style:normal;white-space:nowrap;font-size:10px;font-weight:400;letter-spacing:.04em;text-transform:uppercase;height:20px;line-height:20px;color:var(--accent)}
+/* menos colunas no catálogo quando as tags não cabem (fitTags); nunca mais colunas que o padrão da tela */
+.grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.cols-1{grid-template-columns:minmax(0,1fr)}
 .grid span{display:block;font-size:17px;line-height:1.35;font-weight:800;text-transform:uppercase}
 .film{display:block;padding-top:0}
 .band{height:clamp(97px,calc(16vh + 9px),169px);margin:0 calc(-1 * clamp(16px,4vw,48px)) 48px;background:var(--accent)}
