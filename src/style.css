@@ -188,6 +188,8 @@ details[open] .chev{transform:rotate(225deg);margin:4px 0 0}
  .hero,.body{grid-template-columns:minmax(0,1fr);gap:24px}
  .hero figure{order:-1}
  .band,.catalog .band{margin-bottom:32px}
+ /* títulos dos filmes maiores no celular; a regra de fitTitles reduz quando o título é longo */
+ h2{font-size:clamp(48px,12.5vw,64px)}
  .end .band{margin-bottom:56px}
  .band{height:81px}
  .catalog .band{height:clamp(90px,12vh,110px)}

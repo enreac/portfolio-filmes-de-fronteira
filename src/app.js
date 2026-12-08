@@ -306,9 +306,8 @@ function fitTitles() {
     };
     // artigo ou numeral + palavra (2 palavras) e títulos com vírgula ficam sempre como estão
     if (/,/.test(raw) || /^(the|an?|el|la|los|las|o|os|um|uma|le|les|il|der|die|das|\d+)\s+\S+$/i.test(raw.trim())) { fit(titleHTML(raw)); return; }
-    const sJoined = fit(titleHTML(raw));
-    const sPlain = fit(esc(raw));
-    if (sJoined >= sPlain * 0.85) fit(titleHTML(raw));
+    // sempre com as quebras controladas: nunca sobra uma palavra sozinha na linha
+    fit(titleHTML(raw));
   });
   // linha da escola: sempre em caixa alta e numa linha só; reduz a fonte se preciso
   document.querySelectorAll('.film .school').forEach(p => {
