@@ -42,6 +42,14 @@ Depois de gerar, confira no navegador antes do commit quando a mudança for visu
 - Lista de festivais: o botão de recolher fica no fim da lista quando ela está aberta.
 - O site não deve ser indexado: `<meta name="robots" content="noindex, nofollow">` precisa continuar no `src/site.html`.
 
+## Cores (filmes e marca)
+
+- Cada filme tem uma cor de destaque em `src/accent.json` (`id` do filme → `#hex`). Ela aparece no título, nos rótulos, nas tags, na faixa superior e nas caixas da cartela.
+- **Filme novo:** adicione uma entrada em `accent.json`. Se a Ricardo sugerir um tom, a escolha do código hex exato é sua.
+- **Cada filme tem uma cor diferente das outras**, a não ser que a Ricardo peça expressamente o contrário. Antes de adicionar, compare com as cores já usadas e confirme que não ficou parecida (ex.: vermelhos, laranjas e rosas próximos).
+- A cor precisa funcionar nos dois temas. Sobre o fundo claro (`#efede8`), busque pelo menos 2,5:1 de contraste; sobre o escuro (`#0b0b0d`), pelo menos 6:1. Cores muito pálidas (amarelo-claro, rosa-claro) não passam no claro.
+- A cor da marca (botões, links e seleções) é `--brand` / `--accent` em `src/style.css` (`#e43b3e`). Evite cores de filme muito próximas dela.
+
 ## Commits e verificação
 
 - Mensagem de commit em português, no imperativo ou descrevendo a mudança, com a linha
