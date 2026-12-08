@@ -376,10 +376,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   setTimeout(fitTitles, 500);
   // títulos são medidos com a seção visível: reajusta com uma pausa após rolagem
   let fitTimer; addEventListener('scroll', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitTitles, 200); }, { passive: true });
-  // tema: claro ou escuro do catálogo até o fim das cartelas; capa e contato ficam sempre escuros
+  // tema: claro ou escuro só nas cartelas dos filmes; catálogo, barra de idiomas, capa e contato ficam escuros
   document.querySelectorAll('.theme button').forEach(b => b.addEventListener('click', () => {
     const light = b.dataset.theme === 'light';
-    ['films', 'film-sections'].forEach(id => document.getElementById(id).classList.toggle('theme-light', light));
+    document.getElementById('film-sections').classList.toggle('theme-light', light);
     document.querySelectorAll('.theme button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   }));
   // trailer: o player toma o lugar do cartaz; quando o trailer termina (evento finish do Vimeo), volta a imagem
