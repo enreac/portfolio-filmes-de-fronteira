@@ -175,7 +175,7 @@ function filmHTML(f, entries) {
   const time = f.duracao ? `<li class="time">${ICON_CLOCK}<span class="sr">${esc(T('Runtime:'))}</span>${esc(f.duracao)}</li>` : '';
   // botão do trailer: só aparece quando trailer_url está preenchido em filmes.csv.
   // Com link numérico do Vimeo (vimeo.com/ID), o trailer toca no próprio cartaz; sem ID, abre o link.
-  const tm = String(f.trailer_url || '').match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([\da-f]+))?/i);
+  const tm = String(f.trailer_url || '').match(/vimeo\.com\/(?:manage\/)?(?:videos?\/)?(\d+)(?:\/([\da-f]+))?/i);
   const trailer = !f.trailer_url ? '' : tm
     ? `<button type="button" class="trailer-btn" data-trailer="${esc(tm[1])}"${tm[2] ? ` data-h="${esc(tm[2])}"` : ''}><span class="tri" aria-hidden="true"></span>${esc(T('Trailer'))}</button>`
     : `<a class="trailer-btn" href="${esc(f.trailer_url)}" target="_blank" rel="noopener"><span class="tri" aria-hidden="true"></span>${esc(T('Trailer'))}</a>`;
