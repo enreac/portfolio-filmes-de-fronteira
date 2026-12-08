@@ -220,11 +220,8 @@ details[open] .chev{transform:rotate(225deg);margin:4px 0 0}
 /* dois botões de tema, cada um na sua pílula; o ativo fica em negrito e o inativo em peso leve; vermelho e escuro, opostos */
 .themes{align-self:center;display:flex;gap:16px;margin:56px 0 0}
 .theme{display:flex;border:1px solid var(--brand);border-radius:99px;overflow:hidden}
-.theme button{font:inherit;font-size:12px;font-weight:300;letter-spacing:.14em;text-transform:uppercase;line-height:1;border:0;border-radius:0;padding:.85em 2.4em;cursor:pointer}
-.theme button[data-theme=light]{background:var(--brand);color:#0b0b0d}
-.theme button[data-theme=dark]{background:#0b0b0d;color:var(--brand)}
-.theme button[aria-pressed=true]{font-weight:700}
-.theme button:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+.theme button{font:inherit;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1;color:var(--brand);background:transparent;border:0;border-radius:0;padding:.85em 2.4em;cursor:pointer;transition:background-color .2s,color .2s}
+.theme button:hover,.theme button:focus-visible,.theme button[aria-pressed=true]{background:var(--brand);color:#050506}
 /* tema claro: papel quente no fundo, caixas um pouco mais escuras, com borda, e texto com contraste alto */
 .theme-light{background:var(--bg);color:var(--text);--bg:#efede8;--surface:#e5e2da;--line:#cdc7b9;--text:#141418;--muted:#44444d}
 .theme-light .about{color:#2a2a31}
