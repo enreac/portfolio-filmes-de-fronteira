@@ -173,6 +173,8 @@ function filmHTML(f, entries) {
   const yr = f.ano ? `<li class="yr"><span class="sr">${esc(T('Year:'))}</span>${esc(f.ano)}</li>` : '';
   const ctry = countries ? `<li class="countries">${ICON_GLOBE}<span class="sr">${esc(T('Countries:'))}</span><span class="list">${splitList(f.paises).map(p => `<span>${esc(tagName(p))}</span>`).join('')}</span></li>` : '';
   const time = f.duracao ? `<li class="time">${ICON_CLOCK}<span class="sr">${esc(T('Runtime:'))}</span>${esc(f.duracao)}</li>` : '';
+  // botão do trailer: só aparece quando o link do trailer já foi cadastrado em filmes.csv (trailer_url)
+  const trailer = f.trailer_url ? `<a class="trailer-btn" href="${esc(f.trailer_url)}" target="_blank" rel="noopener"><span class="tri" aria-hidden="true"></span>${esc(T('Watch Trailer'))}</a>` : '';
   const watch = f.video_id ? `<details class="watch"><summary><span class="play" aria-hidden="true"></span>${esc(T('Click to Watch'))}<span class="chev" aria-hidden="true"></span></summary><div class="screener"><div class="player"><iframe data-src="https://player.vimeo.com/video/${esc(f.video_id)}?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" title="${esc(title)} – Vimeo player" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a href="${esc(f.video_url)}" target="_blank" rel="noopener">${esc(f.video_url)}</a><span class="pw">${esc(T('Password:'))} <code>${esc(f.video_senha)}</code> <button type="button" data-copy="${esc(f.video_senha)}">${esc(T('Copy'))}</button></span></div></details>` : '';
   const people = [];
   if (f.diretor) people.push(`<div><dt>${esc(T('Director'))}</dt><dd>${splitList(f.diretor).map(n => `<span>${esc(n)}</span>`).join('')}</dd></div>`);
@@ -203,6 +205,7 @@ function filmHTML(f, entries) {
     ${kicker}
     <h2 class="short" data-title="${esc(title)}">${titleHTML(title)}</h2>
     <div class="specs"><ul class="genres" aria-label="${esc(T('Genre'))}">${genres}</ul><ul class="info">${yr}${ctry}${time}</ul></div>
+    ${trailer}
    </div>
    <figure><img src="${esc(imgSrc(f.imagem))}" alt=""></figure>
   </header>
