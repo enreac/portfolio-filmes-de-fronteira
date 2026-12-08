@@ -173,8 +173,12 @@ function filmHTML(f, entries) {
   const yr = f.ano ? `<li class="yr"><span class="sr">${esc(T('Year:'))}</span>${esc(f.ano)}</li>` : '';
   const ctry = countries ? `<li class="countries">${ICON_GLOBE}<span class="sr">${esc(T('Countries:'))}</span><span class="list">${splitList(f.paises).map(p => `<span>${esc(tagName(p))}</span>`).join('')}</span></li>` : '';
   const time = f.duracao ? `<li class="time">${ICON_CLOCK}<span class="sr">${esc(T('Runtime:'))}</span>${esc(f.duracao)}</li>` : '';
-  // botão do trailer: só aparece quando o link do trailer já foi cadastrado em filmes.csv (trailer_url)
-  const trailer = f.trailer_url ? `<a class="trailer-btn" href="${esc(f.trailer_url)}" target="_blank" rel="noopener"><span class="tri" aria-hidden="true"></span>${esc(T('Watch Trailer'))}</a>` : '';
+  // botão do trailer: só aparece quando trailer_url está preenchido em filmes.csv.
+  // Com link numérico do Vimeo (vimeo.com/ID), o trailer toca no próprio cartaz; sem ID, abre o link.
+  const tm = String(f.trailer_url || '').match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([\da-f]+))?/i);
+  const trailer = !f.trailer_url ? '' : tm
+    ? `<button type="button" class="trailer-btn" data-trailer="${esc(tm[1])}"${tm[2] ? ` data-h="${esc(tm[2])}"` : ''}><span class="tri" aria-hidden="true"></span>${esc(T('Trailer'))}</button>`
+    : `<a class="trailer-btn" href="${esc(f.trailer_url)}" target="_blank" rel="noopener"><span class="tri" aria-hidden="true"></span>${esc(T('Trailer'))}</a>`;
   const watch = f.video_id ? `<details class="watch"><summary><span class="play" aria-hidden="true"></span>${esc(T('Click to Watch'))}<span class="chev" aria-hidden="true"></span></summary><div class="screener"><div class="player"><iframe data-src="https://player.vimeo.com/video/${esc(f.video_id)}?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" title="${esc(title)} – Vimeo player" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a href="${esc(f.video_url)}" target="_blank" rel="noopener">${esc(f.video_url)}</a><span class="pw">${esc(T('Password:'))} <code>${esc(f.video_senha)}</code> <button type="button" data-copy="${esc(f.video_senha)}">${esc(T('Copy'))}</button></span></div></details>` : '';
   const people = [];
   if (f.diretor) people.push(`<div><dt>${esc(T('Director'))}</dt><dd>${splitList(f.diretor).map(n => `<span>${esc(n)}</span>`).join('')}</dd></div>`);
@@ -207,7 +211,7 @@ function filmHTML(f, entries) {
     <div class="specs"><ul class="genres" aria-label="${esc(T('Genre'))}">${genres}</ul><ul class="info">${yr}${ctry}${time}</ul></div>
     ${trailer}
    </div>
-   <figure><img src="${esc(imgSrc(f.imagem))}" alt=""></figure>
+   <figure><div class="poster"><img src="${esc(imgSrc(f.imagem))}" alt=""><div class="stage" hidden></div></div></figure>
   </header>
   <div class="body">
    <div class="story">
@@ -370,6 +374,32 @@ document.addEventListener('DOMContentLoaded', async () => {
   setTimeout(fitTitles, 500);
   // títulos são medidos com a seção visível: reajusta com uma pausa após rolagem
   let fitTimer; addEventListener('scroll', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitTitles, 200); }, { passive: true });
+  // trailer: o player toma o lugar do cartaz; quando o trailer termina (evento finish do Vimeo), volta a imagem
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.trailer-btn[data-trailer]');
+    if (!b) return;
+    const poster = b.closest('.film').querySelector('.poster');
+    const stage = poster.querySelector('.stage');
+    const h = b.dataset.h ? `h=${encodeURIComponent(b.dataset.h)}&` : '';
+    const src = `https://player.vimeo.com/video/${encodeURIComponent(b.dataset.trailer)}?${h}api=1&autoplay=1&title=0&byline=0&portrait=0&dnt=1`;
+    stage.innerHTML = `<iframe src="${src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(T('Trailer'))}"></iframe>`;
+    const frame = stage.querySelector('iframe');
+    frame.addEventListener('load', () => frame.contentWindow.postMessage(JSON.stringify({ method: 'addEventListener', value: 'finish' }), 'https://player.vimeo.com'));
+    stage.hidden = false;
+    poster.classList.add('playing');
+  });
+  addEventListener('message', e => {
+    if (e.origin !== 'https://player.vimeo.com') return;
+    let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
+    if (!d || d.event !== 'finish') return;
+    document.querySelectorAll('.poster.playing').forEach(p => {
+      if (p.querySelector('iframe')?.contentWindow !== e.source) return;
+      const stage = p.querySelector('.stage');
+      stage.innerHTML = '';
+      stage.hidden = true;
+      p.classList.remove('playing');
+    });
+  });
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-copy]');
     if (!b) return;
