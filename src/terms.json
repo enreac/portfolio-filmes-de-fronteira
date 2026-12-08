@@ -1,0 +1,210 @@
+{
+ "Experimental": {
+  "pt": "Experimental",
+  "es": "Experimental"
+ },
+ "Anthropocene": {
+  "pt": "Antropoceno",
+  "es": "Antropoceno"
+ },
+ "Documentary": {
+  "pt": "Documentário",
+  "es": "Documental"
+ },
+ "Fiction": {
+  "pt": "Ficção",
+  "es": "Ficción"
+ },
+ "Dystopia": {
+  "pt": "Distopia",
+  "es": "Distopía"
+ },
+ "Ethnographic": {
+  "pt": "Etnográfico",
+  "es": "Etnográfico"
+ },
+ "Drama": {
+  "pt": "Drama",
+  "es": "Drama"
+ },
+ "Sports": {
+  "pt": "Esportes",
+  "es": "Deportes"
+ },
+ "Dictatorship": {
+  "pt": "Ditadura",
+  "es": "Dictadura"
+ },
+ "Thriller": {
+  "pt": "Thriller",
+  "es": "Thriller"
+ },
+ "Fantastic": {
+  "pt": "Fantástico",
+  "es": "Fantástico"
+ },
+ "Autobiography": {
+  "pt": "Autobiografia",
+  "es": "Autobiografía"
+ },
+ "Indigenous": {
+  "pt": "Indígena",
+  "es": "Indígena"
+ },
+ "LGBTQIAPN+": {
+  "pt": "LGBTQIAPN+",
+  "es": "LGBTQIAPN+"
+ },
+ "Doc": {
+  "pt": "Doc",
+  "es": "Doc"
+ },
+ "Brazil": {
+  "pt": "Brasil",
+  "es": "Brasil"
+ },
+ "Cuba": {
+  "pt": "Cuba",
+  "es": "Cuba"
+ },
+ "Spain": {
+  "pt": "Espanha",
+  "es": "España"
+ },
+ "Congo": {
+  "pt": "Congo",
+  "es": "Congo"
+ },
+ "Venezuela": {
+  "pt": "Venezuela",
+  "es": "Venezuela"
+ },
+ "Bolívia": {
+  "pt": "Bolívia",
+  "es": "Bolivia"
+ },
+ "Mexico": {
+  "pt": "México",
+  "es": "México"
+ },
+ "Argentina": {
+  "pt": "Argentina",
+  "es": "Argentina"
+ },
+ "Paraguay": {
+  "pt": "Paraguai",
+  "es": "Paraguay"
+ },
+ "Colombia": {
+  "pt": "Colômbia",
+  "es": "Colombia"
+ },
+ "Ecuador": {
+  "pt": "Equador",
+  "es": "Ecuador"
+ },
+ "Peru": {
+  "pt": "Peru",
+  "es": "Perú"
+ },
+ "USA": {
+  "pt": "EUA",
+  "es": "EE. UU."
+ },
+ "China": {
+  "pt": "China",
+  "es": "China"
+ },
+ "Costa Rica": {
+  "pt": "Costa Rica",
+  "es": "Costa Rica"
+ },
+ "United Kingdom": {
+  "pt": "Reino Unido",
+  "es": "Reino Unido"
+ },
+ "Uruguay": {
+  "pt": "Uruguai",
+  "es": "Uruguay"
+ },
+ "Italy": {
+  "pt": "Itália",
+  "es": "Italia"
+ },
+ "Spanish": {
+  "pt": "Espanhol",
+  "es": "Español"
+ },
+ "Portuguese": {
+  "pt": "Português",
+  "es": "Portugués"
+ },
+ "English": {
+  "pt": "Inglês",
+  "es": "Inglés"
+ },
+ "French": {
+  "pt": "Francês",
+  "es": "Francés"
+ },
+ "Guarani": {
+  "pt": "Guarani",
+  "es": "Guaraní"
+ },
+ "Tupi Guarani": {
+  "pt": "Tupi-Guarani",
+  "es": "Tupí-Guaraní"
+ },
+ "Stereo": {
+  "pt": "Estéreo",
+  "es": "Estéreo"
+ },
+ "Stereo + 5.1": {
+  "pt": "Estéreo + 5.1",
+  "es": "Estéreo + 5.1"
+ },
+ "No Spoken Language": {
+  "pt": "Sem diálogos",
+  "es": "Sin diálogos"
+ },
+ "In Competition": {
+  "pt": "Em competição",
+  "es": "En competencia"
+ },
+ "National Premiere": {
+  "pt": "Estreia nacional",
+  "es": "Estreno nacional"
+ },
+ "International Premiere": {
+  "pt": "Estreia internacional",
+  "es": "Estreno internacional"
+ },
+ "Mostra Limite section": {
+  "pt": "Seção Mostra Limite",
+  "es": "Sección Mostra Limite"
+ },
+ "Cineclub": {
+  "pt": "Cineclube",
+  "es": "Cineclub"
+ },
+ "International Showcase": {
+  "pt": "Mostra internacional",
+  "es": "Muestra internacional"
+ },
+ "Showcase": {
+  "pt": "Mostra",
+  "es": "Muestra"
+ },
+ "University Showcase": {
+  "pt": "Mostra universitária",
+  "es": "Muestra universitaria"
+ },
+ "Online": {
+  "pt": "Online",
+  "es": "Online"
+ },
+ "Lab": {
+  "pt": "Laboratório",
+  "es": "Laboratorio"
+ }
+}

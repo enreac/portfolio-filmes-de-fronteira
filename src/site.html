@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Portfolio – Short-Films Distribution</title>
+<style>{{FONTS}}
+{{CSS}}
+</style>
+</head>
+<body>
+<nav aria-label="Presentation">
+ <a class="brand" href="#cover">Portfolio</a>
+ <div class="ctrl">
+  <select id="jump" aria-label="Go to section"></select>
+  <button type="button" id="prev" aria-label="Previous">←</button>
+  <button type="button" id="next" aria-label="Next">→</button>
+ </div>
+</nav>
+<main>
+{{COVER}}
+<section class="slide catalog" id="films"><div class="lang" role="group" aria-label="Language" data-noi18n><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="pt" aria-pressed="false" lang="pt">Português</button><button type="button" data-lang="es" aria-pressed="false" lang="es">Español</button></div><div class="band bi"><h2 class="pill" data-t="Our Catalog">Our Catalog</h2></div><div class="wrap"><ul class="grid" id="catalog-grid"></ul></div></section>
+<div id="film-sections"></div>
+{{CONTACT}}
+</main>
+<script>
+{{JS}}
+</script>
+</body>
+</html>
