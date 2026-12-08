@@ -144,6 +144,10 @@ details[open] .less{display:inline}
 .panel:has(details[open]) .preview{display:none}
 .chev{width:9px;height:9px;flex:none;border-right:2px solid var(--text);border-bottom:2px solid var(--text);transform:rotate(45deg);transition:transform .2s;margin-bottom:4px}
 details[open] .chev{transform:rotate(225deg);margin:4px 0 0}
+/* com a lista aberta, o botão de recolher vai para o fim da lista */
+.panel details[open]{display:flex;flex-direction:column}
+.panel details[open] ol{order:1}
+.panel details[open] summary{order:2;border-top:1px solid var(--line)}
 .panel ol{list-style:none;border-top:1px solid var(--line);padding:4px 20px 12px;columns:2;column-gap:40px}
 .panel li{break-inside:avoid;padding:12px 0;border-bottom:1px solid var(--line)}
 .panel ol:has(li:only-child){columns:1}
@@ -204,10 +208,6 @@ details[open] .chev{transform:rotate(225deg);margin:4px 0 0}
 .catalog .band.bi{margin-bottom:48px}
 .catalog .band h2.pill{margin:0;font:inherit;font-weight:700;line-height:1;color:#050506;letter-spacing:.06em}
 .lang{display:flex;gap:8px;justify-content:space-between;align-items:center;width:100%;max-width:1200px;margin:0 auto;padding:clamp(16px,2.6vh,26px) 0}
-.lang button{font:inherit;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1;color:var(--brand);background:transparent;border:1.5px solid var(--brand);border-radius:99px;padding:.6em 1.15em;cursor:pointer;transition:background-color .15s,color .15s}
-.lang button:hover,.lang button:focus-visible,.lang button[aria-pressed=true]{background:var(--brand);color:#050506}
-.cover{border-bottom:0}
-@media(min-width:821px){.lang button{font-size:clamp(9px,min(12.96px,calc((100vw - 2*clamp(16px,4vw,48px))*.0108),calc(max(160vh,860px)*.0108)),13px)}}
 </style>
 </head>
 <body>
