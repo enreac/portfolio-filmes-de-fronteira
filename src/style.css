@@ -148,12 +148,12 @@ summary::-webkit-details-marker{display:none}
 .panel details summary:hover{background:#202027}
 .less,details[open] .more{display:none}
 details[open] .less{display:inline}
-.panel:has(details[open]) .preview{display:none}
+.panel ol.has-more li.xtra{display:none}
+.panel:has(details[open]) li.xtra{display:list-item}
 .chev{width:9px;height:9px;flex:none;border-right:2px solid var(--text);border-bottom:2px solid var(--text);transform:rotate(45deg);transition:transform .2s;margin-bottom:4px}
 details[open] .chev{transform:rotate(225deg);margin:4px 0 0}
 /* com a lista aberta, o botão de recolher vai para o fim da lista */
 .panel details[open]{display:flex;flex-direction:column}
-.panel details[open] ol{order:1}
 .panel details[open] summary{order:2;border-top:1px solid var(--line)}
 .panel ol{list-style:none;border-top:1px solid var(--line);padding:4px 20px 12px;columns:2;column-gap:40px}
 .panel li{break-inside:avoid;padding:12px 0;border-bottom:1px solid var(--line)}

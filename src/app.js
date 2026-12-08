@@ -144,7 +144,7 @@ function countText(entries) {
 const ICON_GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9S14.500 18.500 12 21c-2.500-2.500-3.800-5.500-3.800-9S9.500 5.500 12 3Z"/></svg>';
 const ICON_CLOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>';
 
-function itemHTML(e) {
+function itemHTML(e, extra) {
   const tags = e.tags.map(t => {
     const premiere = TAG[t] && TAG[t].estilo === 'destaque';
     return `<span class="tag${premiere ? ' premiere' : ''}">${esc(tagName(t))}</span>`;
@@ -154,18 +154,19 @@ function itemHTML(e) {
     const cls = (p.en || '').startsWith('☆') ? 'award mention' : 'award';
     return `<p class="${cls}">${esc(txt)}</p>`;
   }).join('');
-  return `<li><div class="row"><span class="fname">${esc(e.festival)}</span><span class="country">${esc(term(e.pais))}</span></div>${tags ? `<div class=tags>${tags}</div>` : ''}${prem}</li>`;
+  return `<li${extra ? ' class="xtra"' : ''}><div class="row"><span class="fname">${esc(e.festival)}</span><span class="country">${esc(term(e.pais))}</span></div>${tags ? `<div class=tags>${tags}</div>` : ''}${prem}</li>`;
 }
 
 function panelHTML(entries) {
   if (!entries.length) return '';
+  // uma lista só, na ordem de sempre: os destaques ficam na mesma posição, aberta ou fechada.
+  // Fechada, as seleções que não são destaque ficam ocultas (classe xtra); aberta, aparecem todas.
   const hl = entries.filter(e => e.destaque);
-  const preview = hl.length ? hl : entries;
-  let details = '';
-  if (hl.length && hl.length < entries.length) {
-    details = `<details><summary><span class="more">${esc(T('See all'))} ${entries.length} ${plural('selection', entries.length)}</span><span class="less">${esc(T('Show highlights only'))}</span><span class="chev" aria-hidden="true"></span></summary><ol>${entries.map(itemHTML).join('')}</ol></details>`;
-  }
-  return `<div class="panel"><div class="phead"><h3 class="ptitle">${esc(T('Festival Selections & Awards'))}</h3><span class="count">${esc(countText(entries))}</span></div><ol class="preview" aria-label="Highlights">${preview.map(itemHTML).join('')}</ol>${details}</div>`;
+  const collapsible = hl.length && hl.length < entries.length;
+  const more = collapsible
+    ? `<details><summary><span class="more">${esc(T('See all'))} ${entries.length} ${plural('selection', entries.length)}</span><span class="less">${esc(T('Show highlights only'))}</span><span class="chev" aria-hidden="true"></span></summary></details>`
+    : '';
+  return `<div class="panel"><div class="phead"><h3 class="ptitle">${esc(T('Festival Selections & Awards'))}</h3><span class="count">${esc(countText(entries))}</span></div><ol class="preview${collapsible ? ' has-more' : ''}" aria-label="Highlights">${entries.map(e => itemHTML(e, collapsible && !e.destaque)).join('')}</ol>${more}</div>`;
 }
 
 function filmHTML(f, entries) {
