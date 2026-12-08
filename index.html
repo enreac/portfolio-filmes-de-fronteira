@@ -225,12 +225,12 @@ details[open] .chev{transform:rotate(225deg);margin:4px 0 0}
 .catalog .band.bi{margin-bottom:48px}
 .catalog .band h2.pill{margin:0;font:inherit;font-weight:700;line-height:1;color:#050506;letter-spacing:.06em}
 /* tema claro/escuro: pílula com duas metades, cada uma negativo da outra. Vale do catálogo até o fim das cartelas */
-.theme{align-self:center;display:flex;width:max-content;margin:-24px 0 48px;border:1px solid #6b6b74;border-radius:99px;overflow:hidden}
-.theme button{font:inherit;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1;border:0;border-radius:0;padding:.85em 2.4em;cursor:pointer;transition:opacity .2s}
-.theme button[data-theme=light]{background:#f4f4f1;color:#0b0b0d}
-.theme button[data-theme=dark]{background:#0b0b0d;color:#f4f4f1}
-/* as duas metades ficam sempre com as cores opostas; o ativo é indicado só por um sublinhado */
-.theme button[aria-pressed=true]{text-decoration:underline;text-underline-offset:6px}
+.theme{align-self:center;display:flex;width:max-content;margin:-24px 0 48px;border:1px solid var(--brand);border-radius:99px;overflow:hidden}
+/* o ativo fica em negrito e o inativo em peso leve; as duas metades são vermelho e escuro, opostas entre si */
+.theme button{font:inherit;font-size:12px;font-weight:300;letter-spacing:.14em;text-transform:uppercase;line-height:1;border:0;border-radius:0;padding:.85em 2.4em;cursor:pointer}
+.theme button[data-theme=light]{background:var(--brand);color:#0b0b0d}
+.theme button[data-theme=dark]{background:#0b0b0d;color:var(--brand)}
+.theme button[aria-pressed=true]{font-weight:700}
 .theme button:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
 .theme-light{background:var(--bg);color:var(--text);--bg:#f4f4f1;--surface:#ffffff;--line:#d8d8de;--text:#16161a;--muted:#5d5d68}
 .lang{display:flex;gap:8px;justify-content:space-between;align-items:center;width:100%;max-width:1200px;margin:0 auto;padding:clamp(16px,2.6vh,26px) 0}
@@ -261,7 +261,7 @@ details[open] .chev{transform:rotate(225deg);margin:4px 0 0}
  </div>
  <address class="reach"><div class="row-c"><div class="c"><small data-t="Distribution">Distribution</small><ul><li><a href="mailto:distribuicao@filmesdefronteira.com">distribuicao@filmesdefronteira.com</a></li></ul></div><div class="c"><small data-t="Contact">Contact</small><ul><li><a href="mailto:felipelovo@filmesdefronteira.com">felipelovo@filmesdefronteira.com</a></li><li><a href="mailto:ricardo@imaginaassim.com">ricardo@imaginaassim.com</a></li></ul></div><div class="c"><small data-t="Phone">Phone</small><ul><li><a href="tel:+5545998432547">+55 45 99843 2547</a></li><li><a href="tel:+5511984347777">+55 11 98434 7777</a></li></ul></div></div></address>
 </div></section>
-<section class="slide catalog" id="films"><div class="lang" role="group" aria-label="Language" data-noi18n><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="pt" aria-pressed="false" lang="pt">Português</button><button type="button" data-lang="es" aria-pressed="false" lang="es">Español</button></div><div class="band bi"><h2 class="pill" data-t="Our Catalog">Our Catalog</h2></div><div class="theme" role="group"><button type="button" data-theme="light" aria-pressed="false" data-t="Light">Light</button><button type="button" data-theme="dark" aria-pressed="true" data-t="Dark">Dark</button></div><div class="wrap"><ul class="grid" id="catalog-grid"></ul></div></section>
+<section class="slide catalog" id="films"><div class="lang" role="group" aria-label="Language" data-noi18n><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="pt" aria-pressed="false" lang="pt">Português</button><button type="button" data-lang="es" aria-pressed="false" lang="es">Español</button></div><div class="band bi"><h2 class="pill" data-t="Our Catalog">Our Catalog</h2></div><div class="theme" role="group"><button type="button" data-theme="light" aria-pressed="false" data-t="Light theme">Light theme</button><button type="button" data-theme="dark" aria-pressed="true" data-t="Dark theme">Dark theme</button></div><div class="wrap"><ul class="grid" id="catalog-grid"></ul></div></section>
 <div id="film-sections"></div>
 <section class="slide catalog end" id="contact"><h2 class="band"><span class="pill" data-t="Contact">Contact</span></h2><div class="wrap"><div class="logos"><img class="ff" src="img/contact-0.png" alt="Filmes de Fronteira"><i aria-hidden="true"></i><img class="cb" src="img/contact-1.png" alt="contrabarra:\films"></div><address class="reach"><div class="row-c"><div class="c"><small data-t="Distribution">Distribution</small><ul><li><a href="mailto:distribuicao@filmesdefronteira.com">distribuicao@filmesdefronteira.com</a></li></ul></div><div class="c"><small data-t="Contact">Contact</small><ul><li><a href="mailto:felipelovo@filmesdefronteira.com">felipelovo@filmesdefronteira.com</a></li><li><a href="mailto:ricardo@imaginaassim.com">ricardo@imaginaassim.com</a></li></ul></div><div class="c"><small data-t="Phone">Phone</small><ul><li><a href="tel:+5545998432547">+55 45 99843 2547</a></li><li><a href="tel:+5511984347777">+55 11 98434 7777</a></li></ul></div></div></address><div class="totop"><a href="#top" aria-label="Back to top" data-ta="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg></a></div></div></section>
 </main>
@@ -280,8 +280,8 @@ const EXTRA = {
   'Countries:': { en: 'Countries: ', pt: 'Países: ', es: 'Países: ' },
   'Runtime:': { en: 'Runtime: ', pt: 'Duração: ', es: 'Duración: ' },
   'Genre': { en: 'Genre', pt: 'Gênero', es: 'Género' },
-  'Light': { en: 'Light', pt: 'Claro', es: 'Claro' },
-  'Dark': { en: 'Dark', pt: 'Escuro', es: 'Oscuro' },
+  'Light theme': { en: 'Light theme', pt: 'Tema claro', es: 'Tema claro' },
+  'Dark theme': { en: 'Dark theme', pt: 'Tema escuro', es: 'Tema oscuro' },
 };
 const LANG_TAG = { en: 'en', pt: 'pt-BR', es: 'es' };
 // forma curta da tag Documentary, usada no catálogo só quando faltam tags visíveis

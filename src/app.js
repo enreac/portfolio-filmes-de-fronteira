@@ -12,8 +12,8 @@ const EXTRA = {
   'Countries:': { en: 'Countries: ', pt: 'Países: ', es: 'Países: ' },
   'Runtime:': { en: 'Runtime: ', pt: 'Duração: ', es: 'Duración: ' },
   'Genre': { en: 'Genre', pt: 'Gênero', es: 'Género' },
-  'Light': { en: 'Light', pt: 'Claro', es: 'Claro' },
-  'Dark': { en: 'Dark', pt: 'Escuro', es: 'Oscuro' },
+  'Light theme': { en: 'Light theme', pt: 'Tema claro', es: 'Tema claro' },
+  'Dark theme': { en: 'Dark theme', pt: 'Tema escuro', es: 'Tema oscuro' },
 };
 const LANG_TAG = { en: 'en', pt: 'pt-BR', es: 'es' };
 // forma curta da tag Documentary, usada no catálogo só quando faltam tags visíveis
