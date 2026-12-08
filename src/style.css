@@ -216,6 +216,15 @@ details[open] .chev{transform:rotate(225deg);margin:4px 0 0}
 /* language switch inside the catalog band */
 .catalog .band.bi{margin-bottom:48px}
 .catalog .band h2.pill{margin:0;font:inherit;font-weight:700;line-height:1;color:#050506;letter-spacing:.06em}
+/* tema claro/escuro: pílula com duas metades, cada uma negativo da outra. Vale do catálogo até o fim das cartelas */
+.theme{align-self:center;display:flex;width:max-content;margin:-24px 0 48px;border:1px solid #6b6b74;border-radius:99px;overflow:hidden}
+.theme button{font:inherit;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1;border:0;border-radius:0;padding:.85em 2.4em;cursor:pointer;transition:opacity .2s}
+.theme button[data-theme=light]{background:#f4f4f1;color:#0b0b0d}
+.theme button[data-theme=dark]{background:#0b0b0d;color:#f4f4f1}
+/* as duas metades ficam sempre com as cores opostas; o ativo é indicado só por um sublinhado */
+.theme button[aria-pressed=true]{text-decoration:underline;text-underline-offset:6px}
+.theme button:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+.theme-light{background:var(--bg);color:var(--text);--bg:#f4f4f1;--surface:#ffffff;--line:#d8d8de;--text:#16161a;--muted:#5d5d68}
 .lang{display:flex;gap:8px;justify-content:space-between;align-items:center;width:100%;max-width:1200px;margin:0 auto;padding:clamp(16px,2.6vh,26px) 0}
 .lang{container-type:inline-size}
 .lang button{font:inherit;font-size:clamp(9px,1.08cqw,13px);font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.3;color:var(--brand);background:transparent;border:1px solid var(--brand);border-radius:99px;padding:.4em 1.1em;cursor:pointer;transition:background-color .2s,color .2s}
