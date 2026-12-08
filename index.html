@@ -83,7 +83,9 @@ nav{display:none!important}
 h2{font-size:clamp(40px,6vw,76px);line-height:.95;font-weight:900;text-transform:uppercase;color:var(--accent);margin:12px 0 20px;overflow-wrap:normal;word-break:keep-all;hyphens:none}
 .titles h2{margin:8px 0 14px;text-wrap:balance}
 .genres{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.genres li{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:3px 14px}
+.genres li{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--accent);background:var(--accent);color:#0b0b0d;border-radius:99px;padding:3px 14px}
+/* tema claro: o texto da pílula fica claro sobre a cor do filme */
+.theme-light .genres li{color:#efede8}
 .info{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:14px;font-weight:400;color:var(--muted)}
 .info li{display:flex;align-items:center;gap:7px;min-width:0}
 .info svg{width:17px;height:17px;flex:none;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -107,7 +109,8 @@ figure img{width:100%;max-height:62vh;object-fit:contain;border-radius:4px}
 .play{width:24px;height:24px;flex:none;border-radius:50%;border:1px solid var(--accent);position:relative}
 .play::after{content:"";position:absolute;left:9px;top:7px;border-left:7px solid var(--accent);border-top:4px solid transparent;border-bottom:4px solid transparent}
 /* botão de trailer: triângulo preenchido na cor do filme, sem círculo, e texto em caixa alta */
-.trailer-btn{display:inline-flex;align-items:center;gap:10px;margin-top:32px;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+/* botão em pílula, com a borda e o triângulo na cor do filme; no hover ganha o preenchimento, como os botões de idioma */
+.trailer-btn{display:inline-flex;align-items:center;gap:10px;margin-top:32px;padding:.75em 1.5em;border:1px solid var(--accent);border-radius:99px;background:transparent;cursor:pointer;font:inherit;color:var(--accent);font-size:12px;font-weight:700;line-height:1;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:background-color .2s,color .2s}
 /* trailer no lugar do cartaz: o player cobre a imagem e some quando o trailer termina */
 .poster{position:relative;max-width:100%}
 .poster .stage{position:absolute;inset:0;background:var(--bg);border-radius:4px;overflow:hidden}
@@ -118,7 +121,8 @@ figure img{width:100%;max-height:62vh;object-fit:contain;border-radius:4px}
 .poster.playing img{display:none}
 .poster.playing .stage{position:relative;inset:auto;width:100%;aspect-ratio:16/9}
 .poster .stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
-.trailer-btn:hover{text-decoration:underline;text-underline-offset:4px}
+.trailer-btn:hover,.trailer-btn:focus-visible{background:var(--accent);color:#050506}
+.trailer-btn:hover .tri,.trailer-btn:focus-visible .tri{border-left-color:#050506}
 .tri{width:0;height:0;flex:none;border-left:9px solid var(--accent);border-top:6px solid transparent;border-bottom:6px solid transparent}
 .player{width:100%;aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden}
 .player iframe{display:block;width:100%;height:100%;border:0}
