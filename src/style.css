@@ -60,7 +60,6 @@ nav{display:none!important}
 .year{display:inline-block;vertical-align:baseline;margin-left:2px;line-height:1;font-size:12px;letter-spacing:.08em;color:var(--accent)}
 .grid .head{display:flex;align-items:flex-end;gap:10px}
 .grid .head span{flex:0 0 auto;min-width:0;white-space:nowrap}
-.grid .head .tt{display:inline}
 .grid .head b{flex:0 0 auto;white-space:nowrap}
 /* uma linha só: gêneros que não cabem saem pelo fim da lista (fitTags), nunca quebram para outra linha */
 .grid small{flex:1 1 0;min-width:0;height:20px;overflow:hidden;display:flex;flex-wrap:nowrap;justify-content:flex-end;align-items:center;gap:10px 10px}

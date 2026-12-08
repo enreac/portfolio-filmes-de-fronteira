@@ -68,7 +68,6 @@ nav{display:none!important}
 .year{display:inline-block;vertical-align:baseline;margin-left:2px;line-height:1;font-size:12px;letter-spacing:.08em;color:var(--accent)}
 .grid .head{display:flex;align-items:flex-end;gap:10px}
 .grid .head span{flex:0 0 auto;min-width:0;white-space:nowrap}
-.grid .head .tt{display:inline}
 .grid .head b{flex:0 0 auto;white-space:nowrap}
 /* uma linha só: gêneros que não cabem saem pelo fim da lista (fitTags), nunca quebram para outra linha */
 .grid small{flex:1 1 0;min-width:0;height:20px;overflow:hidden;display:flex;flex-wrap:nowrap;justify-content:flex-end;align-items:center;gap:10px 10px}
@@ -514,7 +513,7 @@ function catalogHTML(films) {
     const genres = splitList(f.generos).map(g => g === 'Documentary'
       ? `<i data-doc="1" data-full="${esc(tagName(g))}">${esc(tagName(g))}</i>`
       : `<i>${esc(tagName(g))}</i>`).join('');
-    return `<li><a href="#${esc(f.id)}" style="--accent:${ACCENT[f.id] || '#e43b3e'}"><img src="${esc(imgSrc(f.imagem))}" alt=""><div class="head"><span><span class="tt" data-short="${esc(f['titulo_curto_' + lang] || '')}">${esc(L(f, 'titulo'))}</span> ${badge}</span><small>${genres}</small></div></a></li>`;
+    return `<li><a href="#${esc(f.id)}" style="--accent:${ACCENT[f.id] || '#e43b3e'}"><img src="${esc(imgSrc(f.imagem))}" alt=""><div class="head"><span>${esc(f['titulo_curto_' + lang] || L(f, 'titulo'))} ${badge}</span><small>${genres}</small></div></a></li>`;
   }).join('');
 }
 
@@ -592,24 +591,7 @@ function fitTitles() {
   fitTags();
 }
 
-function fitCatalogTitles() {
-  // regra: o título inteiro aparece quando cabe no card (com pelo menos um gênero ao lado);
-  // se não couber, usa a versão curta cadastrada (ex.: 4 minutos).
-  document.querySelectorAll('#catalog-grid .tt').forEach(t => {
-    const full = t.textContent;
-    const short = t.dataset.short;
-    if (!short) return;
-    const head = t.closest('.head');
-    head.querySelectorAll('small i').forEach(i => { i.hidden = false; if (i.dataset.doc) i.textContent = i.dataset.full; });
-    t.textContent = full;
-    const first = head.querySelector('small i');
-    const need = t.parentElement.getBoundingClientRect().width + (first ? first.getBoundingClientRect().width + 10 : 0);
-    if (need > head.getBoundingClientRect().width) t.textContent = short;
-  });
-}
-
 function fitTags() {
-  fitCatalogTitles();
   // regra: cada card do catálogo tem uma linha só, sem quebra.
   // 1) se faltar espaço, Documentary vira a forma curta (Doc / Docu);
   // 2) se ainda não couber, os gêneros saem do fim da lista até caber, com no mínimo um.
