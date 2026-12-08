@@ -191,6 +191,7 @@ details[open] .chev{transform:rotate(225deg);margin:4px 0 0}
  .logos img.ff{height:56px}
  .logos img.cb{height:22px}
  .logos i{display:none}
+ .end .logos{gap:64px 64px}
  nav .brand{display:none}
  .ficha .people,.ficha .comps{grid-template-columns:minmax(0,1fr)}
 }
