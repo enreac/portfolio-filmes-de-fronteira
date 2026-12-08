@@ -240,7 +240,7 @@ function catalogHTML(films) {
     const genres = splitList(f.generos).map(g => g === 'Documentary'
       ? `<i data-doc="1" data-full="${esc(tagName(g))}">${esc(tagName(g))}</i>`
       : `<i>${esc(tagName(g))}</i>`).join('');
-    return `<li><a href="#${esc(f.id)}" style="--accent:${ACCENT[f.id] || '#e43b3e'}"><img src="${esc(imgSrc(f.imagem))}" alt=""><div class="head"><span>${esc(L(f, 'titulo'))} ${badge}</span><small>${genres}</small></div></a></li>`;
+    return `<li><a href="#${esc(f.id)}" style="--accent:${ACCENT[f.id] || '#e43b3e'}"><img src="${esc(imgSrc(f.imagem))}" alt=""><div class="head"><span class="ttl">${esc(L(f, 'titulo'))}</span>${badge}<small>${genres}</small></div></a></li>`;
   }).join('');
 }
 
