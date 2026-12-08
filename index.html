@@ -164,9 +164,10 @@ details[open] .chev{transform:rotate(225deg);margin:4px 0 0}
 /* com a lista aberta, o botão de recolher vai para o fim da lista */
 .panel details[open]{display:flex;flex-direction:column}
 .panel details[open] summary{order:2;border-top:1px solid var(--line)}
-.panel ol{list-style:none;border-top:1px solid var(--line);padding:4px 20px 12px;columns:2;column-gap:40px}
+/* duas colunas em ordem de leitura (linha por linha): a sequência é a mesma aberta ou fechada */
+.panel ol{list-style:none;border-top:1px solid var(--line);padding:4px 20px 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;align-items:stretch}
 .panel li{break-inside:avoid;padding:12px 0;border-bottom:1px solid var(--line)}
-.panel ol:has(li:only-child){columns:1}
+.panel ol:has(li:only-child){grid-template-columns:minmax(0,1fr)}
 .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .fname{font-weight:700;font-size:15px;line-height:1.4}
 .country{color:var(--muted);font-size:13px;text-align:right;max-width:40%}
@@ -194,7 +195,7 @@ details[open] .chev{transform:rotate(225deg);margin:4px 0 0}
  .end .band{margin-bottom:56px}
  .band{height:81px}
  .catalog .band{height:clamp(90px,12vh,110px)}
- .panel ol{columns:1}
+ .panel ol{grid-template-columns:minmax(0,1fr)}
  .logos img.ff{height:56px}
  .logos img.cb{height:22px}
  .logos i{display:none}
