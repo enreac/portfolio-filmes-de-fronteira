@@ -620,9 +620,15 @@ function fitTags() {
 }
 
 function setLang(l) {
-  const current = slides()[cur] ? slides()[cur].id : 'cover';
+  // mantém a posição exata da rolagem: a página não sobe nem desce ao trocar o idioma
+  const y = scrollY;
+  const body = document.body;
+  body.style.minHeight = document.documentElement.scrollHeight + 'px';
   lang = l;
-  render(current);
+  render();
+  scrollTo({ top: y, behavior: 'instant' });
+  body.style.minHeight = '';
+  sync();
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
