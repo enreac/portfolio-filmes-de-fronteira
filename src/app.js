@@ -369,8 +369,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (document.fonts) document.fonts.ready.then(fitTitles);
   addEventListener('load', fitTitles);
   setTimeout(fitTitles, 500);
-  // títulos são medidos com a seção visível: reajusta com uma pausa após rolagem
-  let fitTimer; addEventListener('scroll', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitTitles, 200); }, { passive: true });
   // tema: claro ou escuro só nas cartelas dos filmes; catálogo, barra de idiomas, capa e contato ficam escuros
   document.querySelectorAll('.theme button').forEach(b => b.addEventListener('click', () => {
     const light = b.dataset.theme === 'light';
