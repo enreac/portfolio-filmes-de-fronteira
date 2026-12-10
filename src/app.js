@@ -220,6 +220,7 @@ function filmHTML(f, entries) {
   </header>
   <div class="body">
    <div class="story">
+    ${f.circulacao === 'SIM' ? `<p class="circ">${esc(T('Looking for European Premiere'))}</p>` : ''}
     <h3 class="lab">${esc(T('Synopsis'))}</h3>
     <p class="logline">${esc(L(f, 'logline'))}</p>
     <h3 class="lab">${esc(T('About the film'))}</h3>
