@@ -25,7 +25,8 @@ Depois de gerar, confira no navegador antes do commit quando a mudança for visu
 - `visivel` usa `TRUE`/`FALSE`. `wip` e `destaque` (festivais) usam `SIM`/`NAO`.
 - Para ocultar um filme: `visivel` = `FALSE`.
 - Para um filme novo: adicione uma linha em `filmes.csv`, com o `id` no formato `titulo-do-filme` (minúsculas, hífens), e a imagem em `img/`.
-- Festivais: o `filme_id` precisa existir em `filmes.csv`. Festivais consecutivos com o mesmo nome e o mesmo filme são unidos num só item com vários prêmios.
+- Festivais: o `filme_id` precisa existir em `filmes.csv`.
+- Festivais com `visivel` = `FALSE` ficam ocultos no site. Hoje, a seleção "2ª Canarias Documental" de Jeña e Las Vegas Cuba está oculta, porque a data do festival ainda não é conhecida. **Sempre que alterar as seleções desses dois filmes, lembre a Ricardo que essa seleção continua oculta** e pergunte se já é hora de mostrá-la (`visivel` = `TRUE`). Festivais consecutivos com o mesmo nome e o mesmo filme são unidos num só item com vários prêmios.
 - Tags: o `nome_en` de uma tag usada em festivais deve existir em `tags.csv`.
 - Colunas em `_en`, `_pt`, `_es`: se a versão de um idioma ficar vazia, o site usa o inglês.
 

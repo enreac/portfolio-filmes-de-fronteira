@@ -1,52 +1,52 @@
-ordem,filme_id,festival,pais,destaque,tags,premio_en,premio_pt,premio_es
-10,ballena,29ª Mostra de Cinema de Tiradentes,Brazil,SIM,National Premiere,,,
-20,ballena,37º Kinoforum – São Paulo International Short Film Festival,Brazil,SIM,Limite Section,,,
-30,ballena,15º Festival PLAY – Videoarte y Cine Experimental,Argentina,SIM,International Premiere,,,
-40,ballena,21º Festival de Cine Inusual de Buenos Aires,Argentina,NAO,,,,
-50,ballena,11º Festival Curta Campos do Jordão,Brazil,NAO,In Competition,,,
-60,ballena,20º Festival Internacional de Cine de Villa de Leyva,Colombia,NAO,,,,
-70,ballena,1º FICU – Festival Internacional de Cine Universitario,Argentina,NAO,Filmes de Fronteira Showcase,,,
-5,ballena,"47º Festival Internacional del Nuevo Cine Latinoamericano, Havana",Cuba,SIM,"In Competition, Otros Territorios",,,
-90,ballena,Butakas Cineclub,Argentina,NAO,Cineclub,,,
-10,las-vegas-cuba,15º Olhar de Cinema – Curitiba International Film Festival,Brazil,SIM,National Premiere,,,
-20,las-vegas-cuba,Formas Desobedientes – Cortometrajes Latinoamericanos Cuir,Paraguay,SIM,"International Premiere, Cineclub",,,
-30,las-vegas-cuba,17º Cinefantasy – Festival Internacional de Cine Fantástico,Brazil,NAO,,,,
-40,las-vegas-cuba,1ª Trânsito – Mostra Internacional de Cinema LGBT+,Brazil,NAO,Showcase,,,
-50,las-vegas-cuba,1º Festival Internacional de Cinema de Macaé – MAFF,Brazil,SIM,International Showcase,"★ Award: Best International Film, Popular Jury","★ Prêmio: Melhor Filme Internacional, Júri Popular","★ Premio: Mejor Película Internacional, Jurado Popular"
-60,las-vegas-cuba,7º Floripa Que Horror! Festival Internacional Cinema Fantástico,Brazil,NAO,,,,
-70,las-vegas-cuba,5ª Arder en la Frontera – Muestra de Cine Cuir Latinoamericano,"Argentina, Brazil, Paraguay",NAO,Showcase,,,
-80,las-vegas-cuba,2º Festival Internacional de Cinema de Ribeirão Preto,Brazil,NAO,,,,
-90,las-vegas-cuba,2º Black Queer Festival,Brazil,SIM,,★ Award: Best Experimental Performance – Owen Kane (Experimental category),★ Prêmio: Melhor Performance Experimental – Owen Kane (categoria Experimental),★ Premio: Mejor Performance Experimental – Owen Kane (categoría Experimental)
-100,las-vegas-cuba,1º FICU – Festival Internacional de Cine Universitario,Argentina,NAO,Filmes de Fronteira Showcase,,,
-110,las-vegas-cuba,2ª Canarias Documental – Muestra Internacional de Cine,Spain,NAO,Showcase,,,
-10,4-minutes,37º Kinoforum – São Paulo International Short Film Festival,Brazil,SIM,National Premiere,,,
-20,4-minutes,1º FICU – Festival Internacional de Cine Universitario,Argentina,SIM,International Premiere,"★ Award: 1st Place, Certamen Sin Fronteras","★ Prêmio: 1º lugar, Certamen Sin Fronteras","★ Premio: 1.er lugar, Certamen Sin Fronteras"
-30,4-minutes,1ª Mostra Iguaçu,Brazil,NAO,Showcase,,,
-40,4-minutes,13ª Mostra Audiovisual Universitária – MAU,Brazil,NAO,University Showcase,,,
-50,4-minutes,24º NOIA – Festival Internacional do Audiovisual Universitário,Brazil,NAO,,,,
-10,jena,1º Festival Internacional de Cinema de Macaé – MAFF,Brazil,NAO,,,,
-20,jena,11º Festival Internacional de Cine de Quito – FICQ,Ecuador,SIM,International Premiere,,,
-30,jena,20º Festival Internacional de Cine de Villa de Leyva,Colombia,SIM,,,,
-40,jena,1º FICU – Festival Internacional de Cine Universitario,Argentina,NAO,Filmes de Fronteira Showcase,,,
-50,jena,2ª Canarias Documental – Muestra Internacional de Cine,Spain,NAO,Showcase,,,
-10,zayon,9º Cine Curtas Lapa – VIII Mostra Lapa Boêmia,Brazil,SIM,"National Premiere, Showcase",,,
-20,zayon,1ª Mostra de Cinema Itapety – Panorama Nacional,Brazil,NAO,Showcase,,,
-30,zayon,"Lift-Off Sessions 2025 – First-Time Filmmaker, Vol. 5 & 6",United Kingdom,SIM,"International Premiere, Online",,,
-40,zayon,Madrid International Movie Awards,Spain,NAO,Online,☆ Honorable Mention,☆ Menção honrosa,☆ Mención honorífica
-50,zayon,Qinling Mountains Film Festival,China,NAO,,,,
-60,zayon,6º Encontro de Cinema do Interior Paulista,Brazil,NAO,,,,
-70,zayon,4ª Mostra Hip Hop Mulher,Brazil,NAO,Showcase,,,
-80,zayon,10º CUCIF – Cuzco Underground Cinema Festival,Peru,SIM,,★ Award: Best Short Narrative Film,★ Prêmio: Melhor Curta-Metragem Narrativo,★ Premio: Mejor Cortometraje Narrativo
-90,zayon,MBICR – Mostra Brasileira de Cinema Independente de Rua,Brazil,NAO,Showcase,,,
-100,zayon,Vórtice – Festival de Cine,Colombia,NAO,,,,
-110,zayon,Egyptian American Film Festival,USA,NAO,,,,
-120,zayon,11º San José International Film Awards,Costa Rica,NAO,,,,
-130,zayon,24º Curta Santos – Mostra Olhar Brasilis,Brazil,NAO,Showcase,,,
-140,zayon,1º Festival Internacional de Cinema de Macaé – MAFF,Brazil,NAO,,,,
-10,the-bubble,30ª É Tudo Verdade – It’s All True International Documentary Film Festival,Brazil,SIM,National Premiere,,,
-20,the-bubble,Extensive Brazilian Festival Circuit,Brazil,SIM,,★ Award-Winning Documentary,★ Documentário premiado,★ Documental premiado
-10,bachicha,LARB Territórios e Saberes 2026 – Editing,Brazil,SIM,Lab,,,
-10,felina,LARB Territórios e Saberes 2026 – Editing,Brazil,SIM,Lab,,,
-60,jena,13º FIACINE – Festival Ibero-americano de Cinema,Brazil,NAO,,,,
-60,4-minutes,13º FIACINE – Festival Ibero-americano de Cinema,Brazil,NAO,,,,
-150,zayon,2º Festival Internacional de Cinema Canábico,Brazil,NAO,,,,
+ordem,filme_id,festival,pais,destaque,tags,premio_en,premio_pt,premio_es,visivel
+10,ballena,29ª Mostra de Cinema de Tiradentes,Brazil,SIM,National Premiere,,,,TRUE
+20,ballena,37º Kinoforum – São Paulo International Short Film Festival,Brazil,SIM,Limite Section,,,,TRUE
+30,ballena,15º Festival PLAY – Videoarte y Cine Experimental,Argentina,SIM,International Premiere,,,,TRUE
+40,ballena,21º Festival de Cine Inusual de Buenos Aires,Argentina,NAO,,,,,TRUE
+50,ballena,11º Festival Curta Campos do Jordão,Brazil,NAO,In Competition,,,,TRUE
+60,ballena,20º Festival Internacional de Cine de Villa de Leyva,Colombia,NAO,,,,,TRUE
+70,ballena,1º FICU – Festival Internacional de Cine Universitario,Argentina,NAO,Filmes de Fronteira Showcase,,,,TRUE
+5,ballena,"47º Festival Internacional del Nuevo Cine Latinoamericano, Havana",Cuba,SIM,"In Competition, Otros Territorios",,,,TRUE
+90,ballena,Butakas Cineclub,Argentina,NAO,Cineclub,,,,TRUE
+10,las-vegas-cuba,15º Olhar de Cinema – Curitiba International Film Festival,Brazil,SIM,National Premiere,,,,TRUE
+20,las-vegas-cuba,Formas Desobedientes – Cortometrajes Latinoamericanos Cuir,Paraguay,SIM,"International Premiere, Cineclub",,,,TRUE
+30,las-vegas-cuba,17º Cinefantasy – Festival Internacional de Cine Fantástico,Brazil,NAO,,,,,TRUE
+40,las-vegas-cuba,1ª Trânsito – Mostra Internacional de Cinema LGBT+,Brazil,NAO,Showcase,,,,TRUE
+50,las-vegas-cuba,1º Festival Internacional de Cinema de Macaé – MAFF,Brazil,SIM,International Showcase,"★ Award: Best International Film, Popular Jury","★ Prêmio: Melhor Filme Internacional, Júri Popular","★ Premio: Mejor Película Internacional, Jurado Popular",TRUE
+60,las-vegas-cuba,7º Floripa Que Horror! Festival Internacional Cinema Fantástico,Brazil,NAO,,,,,TRUE
+70,las-vegas-cuba,5ª Arder en la Frontera – Muestra de Cine Cuir Latinoamericano,"Argentina, Brazil, Paraguay",NAO,Showcase,,,,TRUE
+80,las-vegas-cuba,2º Festival Internacional de Cinema de Ribeirão Preto,Brazil,NAO,,,,,TRUE
+90,las-vegas-cuba,2º Black Queer Festival,Brazil,SIM,,★ Award: Best Experimental Performance – Owen Kane (Experimental category),★ Prêmio: Melhor Performance Experimental – Owen Kane (categoria Experimental),★ Premio: Mejor Performance Experimental – Owen Kane (categoría Experimental),TRUE
+100,las-vegas-cuba,1º FICU – Festival Internacional de Cine Universitario,Argentina,NAO,Filmes de Fronteira Showcase,,,,TRUE
+110,las-vegas-cuba,2ª Canarias Documental – Muestra Internacional de Cine,Spain,NAO,Showcase,,,,FALSE
+10,4-minutes,37º Kinoforum – São Paulo International Short Film Festival,Brazil,SIM,National Premiere,,,,TRUE
+20,4-minutes,1º FICU – Festival Internacional de Cine Universitario,Argentina,SIM,International Premiere,"★ Award: 1st Place, Certamen Sin Fronteras","★ Prêmio: 1º lugar, Certamen Sin Fronteras","★ Premio: 1.er lugar, Certamen Sin Fronteras",TRUE
+30,4-minutes,1ª Mostra Iguaçu,Brazil,NAO,Showcase,,,,TRUE
+40,4-minutes,13ª Mostra Audiovisual Universitária – MAU,Brazil,NAO,University Showcase,,,,TRUE
+50,4-minutes,24º NOIA – Festival Internacional do Audiovisual Universitário,Brazil,NAO,,,,,TRUE
+10,jena,1º Festival Internacional de Cinema de Macaé – MAFF,Brazil,NAO,,,,,TRUE
+20,jena,11º Festival Internacional de Cine de Quito – FICQ,Ecuador,SIM,International Premiere,,,,TRUE
+30,jena,20º Festival Internacional de Cine de Villa de Leyva,Colombia,SIM,,,,,TRUE
+40,jena,1º FICU – Festival Internacional de Cine Universitario,Argentina,NAO,Filmes de Fronteira Showcase,,,,TRUE
+50,jena,2ª Canarias Documental – Muestra Internacional de Cine,Spain,NAO,Showcase,,,,FALSE
+10,zayon,9º Cine Curtas Lapa – VIII Mostra Lapa Boêmia,Brazil,SIM,"National Premiere, Showcase",,,,TRUE
+20,zayon,1ª Mostra de Cinema Itapety – Panorama Nacional,Brazil,NAO,Showcase,,,,TRUE
+30,zayon,"Lift-Off Sessions 2025 – First-Time Filmmaker, Vol. 5 & 6",United Kingdom,SIM,"International Premiere, Online",,,,TRUE
+40,zayon,Madrid International Movie Awards,Spain,NAO,Online,☆ Honorable Mention,☆ Menção honrosa,☆ Mención honorífica,TRUE
+50,zayon,Qinling Mountains Film Festival,China,NAO,,,,,TRUE
+60,zayon,6º Encontro de Cinema do Interior Paulista,Brazil,NAO,,,,,TRUE
+70,zayon,4ª Mostra Hip Hop Mulher,Brazil,NAO,Showcase,,,,TRUE
+80,zayon,10º CUCIF – Cuzco Underground Cinema Festival,Peru,SIM,,★ Award: Best Short Narrative Film,★ Prêmio: Melhor Curta-Metragem Narrativo,★ Premio: Mejor Cortometraje Narrativo,TRUE
+90,zayon,MBICR – Mostra Brasileira de Cinema Independente de Rua,Brazil,NAO,Showcase,,,,TRUE
+100,zayon,Vórtice – Festival de Cine,Colombia,NAO,,,,,TRUE
+110,zayon,Egyptian American Film Festival,USA,NAO,,,,,TRUE
+120,zayon,11º San José International Film Awards,Costa Rica,NAO,,,,,TRUE
+130,zayon,24º Curta Santos – Mostra Olhar Brasilis,Brazil,NAO,Showcase,,,,TRUE
+140,zayon,1º Festival Internacional de Cinema de Macaé – MAFF,Brazil,NAO,,,,,TRUE
+10,the-bubble,30ª É Tudo Verdade – It’s All True International Documentary Film Festival,Brazil,SIM,National Premiere,,,,TRUE
+20,the-bubble,Extensive Brazilian Festival Circuit,Brazil,SIM,,★ Award-Winning Documentary,★ Documentário premiado,★ Documental premiado,TRUE
+10,bachicha,LARB Territórios e Saberes 2026 – Editing,Brazil,SIM,Lab,,,,TRUE
+10,felina,LARB Territórios e Saberes 2026 – Editing,Brazil,SIM,Lab,,,,TRUE
+60,jena,13º FIACINE – Festival Ibero-americano de Cinema,Brazil,NAO,,,,,TRUE
+60,4-minutes,13º FIACINE – Festival Ibero-americano de Cinema,Brazil,NAO,,,,,TRUE
+150,zayon,2º Festival Internacional de Cinema Canábico,Brazil,NAO,,,,,TRUE

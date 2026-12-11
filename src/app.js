@@ -115,7 +115,7 @@ function prepFilms() {
 
 function prepFestivals(filmId) {
   const rows = data.festivais
-    .filter(x => x.filme_id === filmId)
+    .filter(x => x.filme_id === filmId && String(x.visivel).toUpperCase() !== 'FALSE')
     .sort((a, b) => Number(a.ordem) - Number(b.ordem));
   const out = [];
   for (const r of rows) {
